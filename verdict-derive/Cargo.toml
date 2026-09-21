@@ -1,9 +1,9 @@
 [package]
-name = "tim-derive"
+name = "verdict-derive"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "#[derive(Choice)] for tim — generates the Choice trait impl from #[tim(...)] attributes."
+description = "#[derive(Choice)] for verdict — generates the Choice trait impl from #[verdict(...)] attributes."
 
 [lib]
 proc-macro = true

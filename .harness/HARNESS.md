@@ -1,4 +1,4 @@
-# Harness — Scaffold the tim crate v0.1: a workspace with tim (runtime: Verdict<T>::{Act,Review,Escalate}, a Choice trait, gate() over modelfold::auto::ConsensusVerdict) and tim-derive (proc-macro #[derive(Choice)] reading #[tim(...)] attributes), plus a working integration test proving the end-to-end pattern with a real distilled DualEngine
+# Harness — Commit renamed verdict crate, rename GitHub repo, push
 
 repo: /home/ctown/projects/tim · phase: Planning
 
@@ -32,4 +32,6 @@ status: **FRESH**
 
 ## Verification steps
 
-_No executable steps were derived for this repo root (no Cargo.toml orpackage.json). `verify` will report that nothing was verified — it willnot report a pass._
+- **V1** [advisory] rustfmt clean — `cargo fmt --all -- --check`
+- **V2** [advisory] clippy clean — `cargo clippy --all-targets -- -D warnings`
+- **V3** [blocking] tests pass — `cargo test --quiet`

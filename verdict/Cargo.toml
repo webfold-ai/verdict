@@ -1,12 +1,12 @@
 [package]
-name = "tim"
+name = "verdict"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
 description = "Typed decision layer over modelfold::auto — self-hosted, no cloud, no Ollama."
 
 [dependencies]
-tim-derive = { path = "../tim-derive" }
+verdict-derive = { path = "../verdict-derive" }
 # syndesi's own Cargo.toml still points at the OLD fold monorepo path for
 # modelfold (rev 2df319f), which we tried to match here for future-proofing
 # against a duplicate-instance split. That monorepo path turned out to be

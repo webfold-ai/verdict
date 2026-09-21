@@ -299,23 +299,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tim"
-version = "0.1.0"
-dependencies = [
- "modelfold",
- "tim-derive",
-]
-
-[[package]]
-name = "tim-derive"
-version = "0.1.0"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
-]
-
-[[package]]
 name = "transcode"
 version = "0.1.0"
 source = "git+https://gitlab.tas.twn.network/twn/ptyktos/transcode.git?branch=main#c0d3881f5abd5069e82181964bd635bb7d7ebd37"
@@ -334,6 +317,23 @@ name = "untrusted"
 version = "0.9.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1"
+
+[[package]]
+name = "verdict"
+version = "0.1.0"
+dependencies = [
+ "modelfold",
+ "verdict-derive",
+]
+
+[[package]]
+name = "verdict-derive"
+version = "0.1.0"
+dependencies = [
+ "proc-macro2",
+ "quote",
+ "syn 2.0.119",
+]
 
 [[package]]
 name = "wasi"
@@ -427,8 +427,9 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[patch.unused]]
-name = "transport"
+name = "ruler"
 version = "0.1.0"
+source = "git+https://gitlab.tas.twn.network/twn/ptyktos/ruler.git?branch=main#bb42d5e698d03cdea5f91f9a2a3e308ed7cb1673"
 
 [[patch.unused]]
 name = "sangdb"

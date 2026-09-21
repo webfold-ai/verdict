@@ -1,13 +1,13 @@
-//! `#[derive(Choice)]` — generates a `tim::Choice` impl from `#[tim(...)]`
+//! `#[derive(Choice)]` — generates a `verdict::Choice` impl from `#[verdict(...)]`
 //! attributes on a fieldless enum.
 //!
 //! ```ignore
 //! #[derive(Choice)]
-//! #[tim(instructions = "Which team should handle this ticket?")]
+//! #[verdict(instructions = "Which team should handle this ticket?")]
 //! enum Department {
-//!     #[tim("Payment, invoice, refund, or subscription issues")]
+//!     #[verdict("Payment, invoice, refund, or subscription issues")]
 //!     Billing,
-//!     #[tim("Bugs, errors, or integration problems")]
+//!     #[verdict("Bugs, errors, or integration problems")]
 //!     Technical,
 //! }
 //! ```
@@ -21,13 +21,13 @@ use proc_macro::TokenStream;
 use quote::quote;
 use syn::{parse_macro_input, Data, DeriveInput, Fields, Lit, Meta};
 
-#[proc_macro_derive(Choice, attributes(tim))]
+#[proc_macro_derive(Choice, attributes(verdict))]
 pub fn derive_choice(input: TokenStream) -> TokenStream {
     let input = parse_macro_input!(input as DeriveInput);
     let name = &input.ident;
 
     let instructions = struct_instructions(&input).unwrap_or_else(|| {
-        panic!("#[derive(Choice)] on `{name}` needs #[tim(instructions = \"...\")] on the enum itself")
+        panic!("#[derive(Choice)] on `{name}` needs #[verdict(instructions = \"...\")] on the enum itself")
     });
 
     let Data::Enum(data) = &input.data else {
@@ -47,7 +47,7 @@ pub fn derive_choice(input: TokenStream) -> TokenStream {
         }
         let description = variant_description(variant).unwrap_or_else(|| {
             panic!(
-                "#[derive(Choice)] variant `{}::{}` needs #[tim(\"description\")]",
+                "#[derive(Choice)] variant `{}::{}` needs #[verdict(\"description\")]",
                 name, variant.ident
             )
         });
@@ -65,7 +65,7 @@ pub fn derive_choice(input: TokenStream) -> TokenStream {
     let indices2 = 0usize..n;
 
     let expanded = quote! {
-        impl ::tim::Choice for #name {
+        impl ::verdict::Choice for #name {
             const INSTRUCTIONS: &'static str = #instructions;
 
             fn variants() -> &'static [(&'static str, &'static str)] {
@@ -92,7 +92,7 @@ pub fn derive_choice(input: TokenStream) -> TokenStream {
 
 fn struct_instructions(input: &DeriveInput) -> Option<String> {
     for attr in &input.attrs {
-        if !attr.path().is_ident("tim") {
+        if !attr.path().is_ident("verdict") {
             continue;
         }
         if let Meta::List(list) = &attr.meta {
@@ -114,7 +114,7 @@ fn struct_instructions(input: &DeriveInput) -> Option<String> {
 
 fn variant_description(variant: &syn::Variant) -> Option<String> {
     for attr in &variant.attrs {
-        if !attr.path().is_ident("tim") {
+        if !attr.path().is_ident("verdict") {
             continue;
         }
         if let Meta::List(list) = &attr.meta {

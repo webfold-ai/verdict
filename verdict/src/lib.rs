@@ -1,4 +1,4 @@
-//! tim — typed decision layer over `modelfold::auto`. Self-hosted, in-process,
+//! verdict — typed decision layer over `modelfold::auto`. Self-hosted, in-process,
 //! no cloud call, no Ollama, no separate model-serving runtime.
 //!
 //! Mirrors the shape of `s1-rs`/`typesafe-rs` (`Choice`, a typed N-way
@@ -11,18 +11,18 @@
 //! `Policy` becomes meaningful once a second backend wraps
 //! `modelfold::auto::AutoUnit::decide`'s `proba` field — see TIM-SPEC.md.
 
-// `tim_derive`'s generated code refers to `::tim::Choice` (an absolute path,
+// `verdict_derive`'s generated code refers to `::verdict::Choice` (an absolute path,
 // so it resolves the same way whether the macro is used from this crate's
 // own tests or from a downstream consumer) — this alias is what makes that
-// path resolve from inside `tim` itself.
-extern crate self as tim;
+// path resolve from inside `verdict` itself.
+extern crate self as verdict;
 
 use modelfold::auto::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
 
-pub use tim_derive::Choice;
+pub use verdict_derive::Choice;
 
 /// A typed N-way choice. Implemented via `#[derive(Choice)]` — see the crate
-/// docs on `tim_derive::Choice` for the attribute shape.
+/// docs on `verdict_derive::Choice` for the attribute shape.
 pub trait Choice: Sized {
     /// The question this choice answers, shown nowhere at runtime today —
     /// reserved for a future prompt-assisted witness-collection tool.
@@ -34,7 +34,7 @@ pub trait Choice: Sized {
     fn from_class_index(idx: usize) -> Option<Self>;
 }
 
-/// What tim decided, and how much to trust it.
+/// What verdict decided, and how much to trust it.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum Verdict<T> {
     /// The engine's countlm+GBM pair agree — act on `T` directly.
@@ -97,7 +97,7 @@ pub enum Error {
 impl std::fmt::Display for Error {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Error::Distill(e) => write!(f, "tim: distill failed: {e}"),
+            Error::Distill(e) => write!(f, "verdict: distill failed: {e}"),
         }
     }
 }
@@ -183,11 +183,11 @@ mod tests {
     use super::*;
 
     #[derive(Choice, Debug, Clone, PartialEq, Eq)]
-    #[tim(instructions = "Which team should handle this ticket?")]
+    #[verdict(instructions = "Which team should handle this ticket?")]
     enum Department {
-        #[tim("Payment, invoice, refund, or subscription issues")]
+        #[verdict("Payment, invoice, refund, or subscription issues")]
         Billing,
-        #[tim("Bugs, errors, or integration problems")]
+        #[verdict("Bugs, errors, or integration problems")]
         Technical,
     }
 

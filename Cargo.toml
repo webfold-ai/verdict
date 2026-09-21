@@ -1,5 +1,5 @@
 [workspace]
-members = ["tim", "tim-derive"]
+members = ["verdict", "verdict-derive"]
 resolver = "2"
 
 [workspace.package]

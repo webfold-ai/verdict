@@ -1,5 +1,5 @@
 {
-  "task": "Scaffold the tim crate v0.1: a workspace with tim (runtime: Verdict<T>::{Act,Review,Escalate}, a Choice trait, gate() over modelfold::auto::ConsensusVerdict) and tim-derive (proc-macro #[derive(Choice)] reading #[tim(...)] attributes), plus a working integration test proving the end-to-end pattern with a real distilled DualEngine",
+  "task": "Commit renamed verdict crate, rename GitHub repo, push",
   "repo_root": "/home/ctown/projects/tim",
   "created_by": "syndesi harness",
   "phase": "Planning",
@@ -166,9 +166,28 @@
       "check": null
     }
   ],
-  "steps": [],
-  "created_unix": 1789915641,
-  "task_hash": "88e41e657d49e54b",
+  "steps": [
+    {
+      "id": "V1",
+      "title": "rustfmt clean",
+      "cmd": "cargo fmt --all -- --check",
+      "blocking": false
+    },
+    {
+      "id": "V2",
+      "title": "clippy clean",
+      "cmd": "cargo clippy --all-targets -- -D warnings",
+      "blocking": false
+    },
+    {
+      "id": "V3",
+      "title": "tests pass",
+      "cmd": "cargo test --quiet",
+      "blocking": true
+    }
+  ],
+  "created_unix": 1789979076,
+  "task_hash": "1c3c7f5a5b92bacf",
   "sources": [
     {
       "path": "/home/ctown/.config/opencode/AGENTS.md",
