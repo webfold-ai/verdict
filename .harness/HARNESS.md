@@ -1,4 +1,4 @@
-# Harness — Commit renamed verdict crate, rename GitHub repo, push
+# Harness — T0 verdict-companion: implement contracts.rs, wire real Conduit MCP crossing demo, serde round-trip test
 
 repo: /home/ctown/projects/tim · phase: Planning
 

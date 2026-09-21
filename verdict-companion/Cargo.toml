@@ -1,0 +1,27 @@
+[package]
+name = "verdict-companion"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "T0 contracts (Observation/CandidateAction/ContextBundle/ActionReceipt/Capability/EvaluationRow) for the Verdict companion plan -- see .agent-work/verdict-handover-2026-09-21/{README,TASKS}.md."
+
+[dependencies]
+verdict = { path = "../verdict" }
+# Local sibling checkouts, not git pins -- this crate is integration glue for
+# THIS workspace's exact checkouts, not a portable published crate (same
+# reasoning verdict/Cargo.toml gives for choosing the standalone modelfold
+# extraction over the fold monorepo path).
+agent-loop = { path = "../../twn-group/agent-loop" }
+conduit = { path = "../../conduit" }
+# Real Cedar+GoRules/Zen authorization stack -- risk_gate.rs's tool-call risk
+# gate depends on it directly (own `verdict.tool.*` purpose namespace, does
+# NOT touch telos-client::agent_loop_gate's already-tested `TelosPolicyGate`).
+telos-policy = { path = "../../twn-group/telos/telos-policy" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# MUST match conduit/Cargo.toml's exact spec (git url + branch + features) --
+# hashtrinity::Table<K,V> from two different SourceIds are two different
+# types (E0308), so this crate's `Table` has to be the SAME Table conduit's
+# federation::McpConfig/spawn_upstreams use, not just an equivalent one.
+hashtrinity = { git = "https://gitlab.tas.twn.network/twn/ptyktos/hashtrinity.git", branch = "main", features = ["derive"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }

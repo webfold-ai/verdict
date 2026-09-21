@@ -1,5 +1,5 @@
 {
-  "task": "Commit renamed verdict crate, rename GitHub repo, push",
+  "task": "T0 verdict-companion: implement contracts.rs, wire real Conduit MCP crossing demo, serde round-trip test",
   "repo_root": "/home/ctown/projects/tim",
   "created_by": "syndesi harness",
   "phase": "Planning",
@@ -186,8 +186,8 @@
       "blocking": true
     }
   ],
-  "created_unix": 1789979076,
-  "task_hash": "1c3c7f5a5b92bacf",
+  "created_unix": 1789998781,
+  "task_hash": "8e8214e5fe250d2d",
   "sources": [
     {
       "path": "/home/ctown/.config/opencode/AGENTS.md",
