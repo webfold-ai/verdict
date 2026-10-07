@@ -1,23 +1,8 @@
-[package]
-name = "verdict"
-version.workspace = true
-edition.workspace = true
-license.workspace = true
-description = "Typed decision layer over modelfold::auto — self-hosted, no cloud, no Ollama."
+[workspace]
+members = ["verdict", "verdict-derive", "verdict-companion"]
+resolver = "2"
 
-[dependencies]
-verdict-derive = { path = "../verdict-derive" }
-# syndesi's own Cargo.toml still points at the OLD fold monorepo path for
-# modelfold (rev 2df319f), which we tried to match here for future-proofing
-# against a duplicate-instance split. That monorepo path turned out to be
-# fragile on its own terms: cargo has to parse its ENTIRE workspace to
-# resolve any single member, and one unrelated member (opsfold/Cargo.toml)
-# currently has a real, pre-existing duplicate TOML key that breaks
-# resolution for anyone depending on the monorepo path at all — not
-# something to fix by patching someone else's monorepo from here. tim has no
-# other consumers yet (unlike hashtrinity, which conduit AND bedrock both
-# needed to agree on), so there's no duplicate-instance risk in picking the
-# clean, standalone, independently-verified-buildable extraction instead.
-modelfold = { git = "https://github.com/Ptyktos/modelfold" }
-
-[dev-dependencies]
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"

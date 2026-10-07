@@ -1,6 +1,6 @@
-# Harness — Rename tim crate to verdict everywhere: tim/tim-derive crates, GitHub repo, sangsec, syndesi, TIM-SPEC.md, guardfold tim_consult, ai-gateway TIM_URL
+# Harness — T0 verdict-companion: implement contracts.rs, wire real Conduit MCP crossing demo, serde round-trip test
 
-repo: /home/ctown/projects/tim/tim · phase: Planning
+repo: /home/ctown/projects/tim · phase: Planning
 
 status: **FRESH**
 

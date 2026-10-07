@@ -1,5 +1,5 @@
 [workspace]
-members = ["verdict", "verdict-derive", "verdict-companion"]
+members = ["verdict","verdict-derive","verdict-companion","gpu-probe"]
 resolver = "2"
 
 [workspace.package]
