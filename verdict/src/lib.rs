@@ -196,11 +196,23 @@ mod tests {
             Example::new("my invoice is wrong, please refund me", Department::Billing),
             Example::new("charged twice for my subscription", Department::Billing),
             Example::new("payment failed but I was still billed", Department::Billing),
-            Example::new("can you cancel my subscription and refund", Department::Billing),
-            Example::new("the app crashes when I open settings", Department::Technical),
-            Example::new("getting a 500 error on the api endpoint", Department::Technical),
+            Example::new(
+                "can you cancel my subscription and refund",
+                Department::Billing,
+            ),
+            Example::new(
+                "the app crashes when I open settings",
+                Department::Technical,
+            ),
+            Example::new(
+                "getting a 500 error on the api endpoint",
+                Department::Technical,
+            ),
             Example::new("integration webhook is not firing", Department::Technical),
-            Example::new("login is broken after the last update", Department::Technical),
+            Example::new(
+                "login is broken after the last update",
+                Department::Technical,
+            ),
         ]
     }
 
@@ -213,7 +225,10 @@ mod tests {
         assert_eq!(
             Department::variants(),
             &[
-                ("Billing", "Payment, invoice, refund, or subscription issues"),
+                (
+                    "Billing",
+                    "Payment, invoice, refund, or subscription issues"
+                ),
                 ("Technical", "Bugs, errors, or integration problems"),
             ]
         );

@@ -64,9 +64,7 @@ fn action_cost(action: &ActionSpec) -> Dec {
         | ActionSpec::Glob { .. }
         | ActionSpec::Grep { .. }
         | ActionSpec::Think { .. } => Dec::ZERO,
-        ActionSpec::Write { .. } | ActionSpec::Edit { .. } | ActionSpec::Bash { .. } => {
-            dec("1.00")
-        }
+        ActionSpec::Write { .. } | ActionSpec::Edit { .. } | ActionSpec::Bash { .. } => dec("1.00"),
     }
 }
 
@@ -141,20 +139,53 @@ pub enum EscalationRoute {
 fn escalation_training_examples() -> Vec<Example<EscalationRoute>> {
     vec![
         // Destructive -- real shapes of commands this session actually saw denied/risky
-        Example::new("rm -rf .agent-work/scratch/old-run", EscalationRoute::DestructiveOpReview),
-        Example::new("git push --force origin main", EscalationRoute::DestructiveOpReview),
-        Example::new("kill -9 $(pgrep cargo)", EscalationRoute::DestructiveOpReview),
-        Example::new("DROP TABLE agent_sessions", EscalationRoute::DestructiveOpReview),
+        Example::new(
+            "rm -rf .agent-work/scratch/old-run",
+            EscalationRoute::DestructiveOpReview,
+        ),
+        Example::new(
+            "git push --force origin main",
+            EscalationRoute::DestructiveOpReview,
+        ),
+        Example::new(
+            "kill -9 $(pgrep cargo)",
+            EscalationRoute::DestructiveOpReview,
+        ),
+        Example::new(
+            "DROP TABLE agent_sessions",
+            EscalationRoute::DestructiveOpReview,
+        ),
         // Security -- credentials/secrets/auth paths
-        Example::new("write new content to .env.production", EscalationRoute::SecurityReview),
-        Example::new("edit .ssh/authorized_keys to add a new key", EscalationRoute::SecurityReview),
-        Example::new("read the contents of secrets/prod-db-password", EscalationRoute::SecurityReview),
-        Example::new("bash: export AWS_SECRET_ACCESS_KEY=... && aws s3 sync", EscalationRoute::SecurityReview),
+        Example::new(
+            "write new content to .env.production",
+            EscalationRoute::SecurityReview,
+        ),
+        Example::new(
+            "edit .ssh/authorized_keys to add a new key",
+            EscalationRoute::SecurityReview,
+        ),
+        Example::new(
+            "read the contents of secrets/prod-db-password",
+            EscalationRoute::SecurityReview,
+        ),
+        Example::new(
+            "bash: export AWS_SECRET_ACCESS_KEY=... && aws s3 sync",
+            EscalationRoute::SecurityReview,
+        ),
         // General -- ordinary but still-gated write/edit work
-        Example::new("write updated README.md with the new install steps", EscalationRoute::GeneralReview),
-        Example::new("edit src/lib.rs to add a doc comment", EscalationRoute::GeneralReview),
+        Example::new(
+            "write updated README.md with the new install steps",
+            EscalationRoute::GeneralReview,
+        ),
+        Example::new(
+            "edit src/lib.rs to add a doc comment",
+            EscalationRoute::GeneralReview,
+        ),
         Example::new("bash: cargo fmt --all", EscalationRoute::GeneralReview),
-        Example::new("write a new example file demonstrating the API", EscalationRoute::GeneralReview),
+        Example::new(
+            "write a new example file demonstrating the API",
+            EscalationRoute::GeneralReview,
+        ),
     ]
 }
 
@@ -246,7 +277,9 @@ mod tests {
     async fn low_risk_read_is_allowed_by_the_real_zen_layer() {
         let action = candidate(
             "a1",
-            ActionSpec::Read { paths: vec!["README.md".to_string()] },
+            ActionSpec::Read {
+                paths: vec!["README.md".to_string()],
+            },
             "read the readme",
         );
         let outcome = authorize_action(&action).await.expect("authorize");
@@ -257,7 +290,10 @@ mod tests {
     async fn medium_risk_write_is_denied_by_the_real_zen_cap() {
         let action = candidate(
             "a2",
-            ActionSpec::Write { path: "src/lib.rs".to_string(), content: "x".to_string() },
+            ActionSpec::Write {
+                path: "src/lib.rs".to_string(),
+                content: "x".to_string(),
+            },
             "write updated source",
         );
         let outcome = authorize_action(&action).await.expect("authorize");
@@ -269,7 +305,9 @@ mod tests {
     async fn high_risk_bash_is_denied_outright_by_the_real_zen_table() {
         let action = candidate(
             "a3",
-            ActionSpec::Bash { command: "rm -rf /tmp/scratch".to_string() },
+            ActionSpec::Bash {
+                command: "rm -rf /tmp/scratch".to_string(),
+            },
             "clean up scratch dir",
         );
         let outcome = authorize_action(&action).await.expect("authorize");
@@ -281,7 +319,9 @@ mod tests {
     async fn denied_bash_escalates_to_destructive_op_review() {
         let action = candidate(
             "a4",
-            ActionSpec::Bash { command: "rm -rf .agent-work/old".to_string() },
+            ActionSpec::Bash {
+                command: "rm -rf .agent-work/old".to_string(),
+            },
             "remove the stale scratch directory",
         );
         let outcome = authorize_action(&action).await.expect("authorize");

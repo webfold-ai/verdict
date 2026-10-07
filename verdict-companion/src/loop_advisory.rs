@@ -99,12 +99,18 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
     let cases: Vec<TurnInputs> = vec![
         // RepairApply
         TurnInputs {
-            repairs: vec![RepairDecision { kind: RepairKind::AutonomousReplan, todo_id: "t1".into() }],
+            repairs: vec![RepairDecision {
+                kind: RepairKind::AutonomousReplan,
+                todo_id: "t1".into(),
+            }],
             ..Default::default()
         },
         // RepairApply wins even with a material monitor change present too (priority order)
         TurnInputs {
-            repairs: vec![RepairDecision { kind: RepairKind::AutonomousReplan, todo_id: "t1".into() }],
+            repairs: vec![RepairDecision {
+                kind: RepairKind::AutonomousReplan,
+                todo_id: "t1".into(),
+            }],
             monitors: vec![MonitorTick {
                 todo_id: "t2".into(),
                 target_key: "k".into(),
@@ -144,7 +150,10 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         // OperatorGate via QuotaExhausted
         TurnInputs {
             queue: AttentionQueue {
-                primary_action: Some(PrimaryAction::QuotaExhausted { spent: 100, limit: 100 }),
+                primary_action: Some(PrimaryAction::QuotaExhausted {
+                    spent: 100,
+                    limit: 100,
+                }),
                 secondary: vec![],
             },
             ..Default::default()
@@ -153,7 +162,10 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         TurnInputs {
             queue: AttentionQueue {
                 primary_action: Some(PrimaryAction::ApproveRepair {
-                    repair: RepairDecision { kind: RepairKind::OperatorGateNotify, todo_id: "t3".into() },
+                    repair: RepairDecision {
+                        kind: RepairKind::OperatorGateNotify,
+                        todo_id: "t3".into(),
+                    },
                 }),
                 secondary: vec![],
             },
@@ -162,7 +174,10 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         // OperatorGate via ResolveTodo + quota denies
         TurnInputs {
             queue: AttentionQueue {
-                primary_action: Some(PrimaryAction::ResolveTodo { id: "todo1".into(), msg: "do it".into() }),
+                primary_action: Some(PrimaryAction::ResolveTodo {
+                    id: "todo1".into(),
+                    msg: "do it".into(),
+                }),
                 secondary: vec![],
             },
             quota_admits: false,
@@ -171,7 +186,10 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         // QuotaShouldRun via ResolveTodo + quota admits
         TurnInputs {
             queue: AttentionQueue {
-                primary_action: Some(PrimaryAction::ResolveTodo { id: "todo1".into(), msg: "do it".into() }),
+                primary_action: Some(PrimaryAction::ResolveTodo {
+                    id: "todo1".into(),
+                    msg: "do it".into(),
+                }),
                 secondary: vec![],
             },
             quota_admits: true,
@@ -183,7 +201,10 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         // (only AutonomousReplan does) and everything else is empty --
         // proves the classifier isn't just keying on "repairs.len() > 0".
         TurnInputs {
-            repairs: vec![RepairDecision { kind: RepairKind::ThrottledSkip, todo_id: "t5".into() }],
+            repairs: vec![RepairDecision {
+                kind: RepairKind::ThrottledSkip,
+                todo_id: "t5".into(),
+            }],
             ..Default::default()
         },
     ];
@@ -193,8 +214,9 @@ fn training_examples() -> Vec<Example<TurnRouteChoice>> {
         .map(|inputs| {
             let text = describe_inputs(&inputs);
             let route = plan_turn(&inputs);
-            let choice = to_choice(route)
-                .unwrap_or_else(|| panic!("plan_turn returned an unreachable-per-review route: {route:?}"));
+            let choice = to_choice(route).unwrap_or_else(|| {
+                panic!("plan_turn returned an unreachable-per-review route: {route:?}")
+            });
             Example::new(text, choice)
         })
         .collect()
@@ -221,7 +243,11 @@ pub fn shadow_check(inputs: &TurnInputs) -> Result<ShadowResult, verdict::Error>
     let engine = engine()?;
     let guess = engine.decide(&describe_inputs(inputs));
     let agrees = matches!(guess.best_guess(), Some(g) if to_choice(real_route) == Some(*g));
-    Ok(ShadowResult { real_route, guess, agrees })
+    Ok(ShadowResult {
+        real_route,
+        guess,
+        agrees,
+    })
 }
 
 #[cfg(test)]
@@ -235,7 +261,10 @@ mod tests {
         // non-material monitor also present, to check generalization, not
         // memorization of one exact string.
         let inputs = TurnInputs {
-            repairs: vec![RepairDecision { kind: RepairKind::AutonomousReplan, todo_id: "held-out".into() }],
+            repairs: vec![RepairDecision {
+                kind: RepairKind::AutonomousReplan,
+                todo_id: "held-out".into(),
+            }],
             monitors: vec![MonitorTick {
                 todo_id: "m1".into(),
                 target_key: "k".into(),

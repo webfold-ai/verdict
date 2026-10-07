@@ -17,7 +17,9 @@ use verdict::{Choice, Engine, Example, Verdict};
 #[derive(Choice, Debug, Clone, PartialEq, Eq)]
 #[verdict(instructions = "Does this agent/worktree status need a human to look at it right now?")]
 enum AgentSignal {
-    #[verdict("An error, a compile failure, an angry escalation, or a described bug needs a human")]
+    #[verdict(
+        "An error, a compile failure, an angry escalation, or a described bug needs a human"
+    )]
     NeedsAttention,
     #[verdict("Calm progress or a clean completion, nothing blocking")]
     OnTrack,
@@ -110,7 +112,11 @@ fn main() {
 
 fn classify_and_print(engine: &Engine<AgentSignal>, text: &str) {
     let preview: String = text.chars().take(160).collect();
-    let more = if text.chars().count() > 160 { "..." } else { "" };
+    let more = if text.chars().count() > 160 {
+        "..."
+    } else {
+        ""
+    };
     println!("text: {preview}{more}");
     match engine.decide(text) {
         Verdict::Act(AgentSignal::NeedsAttention) => {
@@ -144,7 +150,10 @@ fn extract_agent_messages(json: &str) -> Vec<(String, String)> {
     let mut rest = json;
     while let Some(start) = rest.find("\"paneKey\"") {
         let after = &rest[start..];
-        let end = after[9..].find("\"paneKey\"").map(|i| i + 9).unwrap_or(after.len());
+        let end = after[9..]
+            .find("\"paneKey\"")
+            .map(|i| i + 9)
+            .unwrap_or(after.len());
         let chunk = &after[..end];
         let state = extract_string_field(chunk, "\"state\"").unwrap_or_default();
         let msg = extract_string_field(chunk, "\"lastAssistantMessage\"")
