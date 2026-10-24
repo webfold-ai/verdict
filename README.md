@@ -4,18 +4,33 @@ tim — typed decision layer over `modelfold::auto`. Self-hosted, no cloud.
 
 ## What it is
 
-tim wraps `modelfold::auto` with a typed predicate layer so Ptyktos
-applications can ask "is this assertion true?" without re-implementing the
-classifier each time. Two primitives:
+verdict wraps `modelfold::auto::DualEngine` in a typed decision layer. You
+define an enum of answers with `#[derive(Choice)]`, distill an `Engine<T>` from
+labeled text examples, and ask it to decide on new text. Everything runs
+in-process: no cloud call, no Ollama, no separate model-serving runtime.
 
-- **`Choice<A>`** — a typed enumeration (a discriminated union) the
-  classifier can return. Each variant carries a confidence score.
-- **`Engine`** — runs `modelfold::auto` against a `Choice<A>`, returning
-  `Result<A, Error>` with a typed verdict.
+- **`Choice`** — a trait, implemented by `#[derive(Choice)]` (re-exported from
+  `verdict-derive`). Each variant carries a `#[verdict("...")]` description and
+  the enum carries `#[verdict(instructions = "...")]`. The derive provides
+  `variants()`, `class_index()` and `from_class_index()`.
+- **`Example<T>`** — one labeled example: `state: String` (the raw text) and
+  `answer: T` (the correct variant). Built with `Example::new(state, answer)`.
+- **`Engine<T>`** — `Engine::distill(&[Example<T>]) -> Result<Engine<T>, Error>`
+  to train, and `engine.decide(&str) -> Verdict<T>` to query.
+- **`Verdict<T>`** — `Act(T)`, `Review(T)` or `Escalate`. It maps
+  `DualEngine`'s `ConsensusVerdict` (see `verdict/src/lib.rs`, `Engine::decide`):
 
-The shape is intentionally minimal: anything that needs more flexibility
-should compose tim with Ptyktos's other crates (sangsec for the verdict
-record, telos for the policy gate that allows the choice).
+  | `ConsensusVerdict` | `Verdict<T>` | Meaning |
+  |---|---|---|
+  | `Certain { class, .. }` | `Act(T)` | The two engines agree; act on `T`. |
+  | `Flagged { countlm_class, .. }` | `Review(T)` | They disagree; `T` is the CountLM guess and should be checked before acting. |
+  | `Deopt` | `Escalate` | No confident answer; fall through to the full, expensive call. |
+
+  An out-of-range class index from the engine also becomes `Escalate`.
+  `Verdict` has `is_act()`, `is_escalate()` and `best_guess()` helpers.
+
+`Error` has one variant, `Error::Distill(String)`, which carries the message from
+`DualEngine::distill`.
 
 ## Build
 
@@ -23,19 +38,83 @@ record, telos for the policy gate that allows the choice).
 cargo build --release
 ```
 
+This does not succeed on a machine that lacks the sibling checkouts, because
+`verdict-companion` is a workspace member. The root `Cargo.toml` declares:
+
+```toml
+members = ["verdict", "verdict-derive", "verdict-companion"]
+```
+
+and `verdict-companion/Cargo.toml` declares these dependencies:
+
+```toml
+agent-loop = { path = "../../twn-group/agent-loop" }
+conduit = { path = "../../conduit" }
+telos-policy = { path = "../../twn-group/telos/telos-policy" }
+hashtrinity = { git = "https://gitlab.tas.twn.network/twn/ptyktos/hashtrinity.git", branch = "main", features = ["derive"] }
+```
+
+The three `path` entries are resolved relative to `verdict-companion/` and must
+exist there. The `hashtrinity` entry is a git dependency on a private GitLab
+host (`gitlab.tas.twn.network`) and needs access to it. Cargo loads every
+workspace member when it resolves, so the missing paths also break
+`cargo build -p verdict` until they exist.
+
+The `verdict` crate itself depends on `verdict-derive` (in this repo) and on
+`modelfold` from `https://github.com/Ptyktos/modelfold`.
+
 ## Use
 
 ```rust
-use verdict::{Choice, Engine};
+use verdict::{Choice, Engine, Example, Verdict};
 
-let engine = Engine::new(verdict::VerdictConfig::default())?;
-let choice: Choice<MyEnum> = engine.classify("input", &MyEnum::VARIANTS)?;
-match choice {
-    Choice::Confident(inner) => /* go */,
-    Choice::Unsure =>       /* ask user */,
-    Choice::Abstain =>       /* don't */,
+#[derive(Choice, Debug, Clone, PartialEq, Eq)]
+#[verdict(instructions = "Which team should handle this ticket?")]
+enum Department {
+    #[verdict("Payment, invoice, refund, or subscription issues")]
+    Billing,
+    #[verdict("Bugs, errors, or integration problems")]
+    Technical,
+}
+
+fn main() -> Result<(), verdict::Error> {
+    let examples = vec![
+        Example::new("my invoice is wrong, please refund me", Department::Billing),
+        Example::new("charged twice for my subscription", Department::Billing),
+        Example::new("payment failed but I was still billed", Department::Billing),
+        Example::new("can you cancel my subscription and refund", Department::Billing),
+        Example::new("the app crashes when I open settings", Department::Technical),
+        Example::new("getting a 500 error on the api endpoint", Department::Technical),
+        Example::new("integration webhook is not firing", Department::Technical),
+        Example::new("login is broken after the last update", Department::Technical),
+    ];
+    let engine = Engine::distill(&examples)?;
+
+    match engine.decide("my invoice is wrong, please refund me") {
+        Verdict::Act(team) => println!("route to {team:?}"),
+        Verdict::Review(guess) => println!("check first, best guess {guess:?}"),
+        Verdict::Escalate => println!("escalate to the full model"),
+    }
+    Ok(())
 }
 ```
+
+The example mirrors `engine_distills_and_decides_end_to_end` in
+`verdict/src/lib.rs`. It is checked against the signatures in that file, not
+compiled in this repo.
+
+`Engine::distill` uses a fixed configuration; nothing is tunable from the
+outside:
+
+- It builds the `DualEngine` with n-gram orders `[3, 4]` and `k = 64`, and
+  `DistillConfig` with `holdout_frac: 0.0`.
+- It needs **at least 4 examples**. Fewer returns `Error::Distill`. Other
+  refusals from `DualEngine::distill`, such as too few distinct answers or a
+  projection that is too noisy, also come back as `Error::Distill`.
+- An engine is built in memory only. There is **no saved model**: no
+  serialization, no load/save, so it is retrained each time the process starts.
+- It reports **no holdout accuracy**. The holdout split is disabled, and the
+  API exposes no accuracy figure.
 
 ## See also
 
