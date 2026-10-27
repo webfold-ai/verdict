@@ -39,21 +39,33 @@ fn observation_round_trips() {
 #[test]
 fn candidate_action_and_action_spec_round_trip_every_variant() {
     let variants = vec![
-        ActionSpec::Read { paths: vec!["a.rs".to_string(), "b.rs".to_string()] },
-        ActionSpec::Write { path: "a.rs".to_string(), content: "fn main() {}".to_string() },
+        ActionSpec::Read {
+            paths: vec!["a.rs".to_string(), "b.rs".to_string()],
+        },
+        ActionSpec::Write {
+            path: "a.rs".to_string(),
+            content: "fn main() {}".to_string(),
+        },
         ActionSpec::Edit {
             path: "a.rs".to_string(),
             old_string: "foo".to_string(),
             new_string: "bar".to_string(),
         },
-        ActionSpec::Glob { pattern: "**/*.rs".to_string(), root: ".".to_string() },
+        ActionSpec::Glob {
+            pattern: "**/*.rs".to_string(),
+            root: ".".to_string(),
+        },
         ActionSpec::Grep {
             pattern: "TODO".to_string(),
             include: Some("*.rs".to_string()),
             root: ".".to_string(),
         },
-        ActionSpec::Bash { command: "cargo test".to_string() },
-        ActionSpec::Think { thought: "consider the edge case".to_string() },
+        ActionSpec::Bash {
+            command: "cargo test".to_string(),
+        },
+        ActionSpec::Think {
+            thought: "consider the edge case".to_string(),
+        },
     ];
     for (i, action) in variants.into_iter().enumerate() {
         let candidate = CandidateAction {
@@ -71,7 +83,9 @@ fn candidate_action_and_action_spec_round_trip_every_variant() {
 
 #[test]
 fn action_spec_maps_onto_the_real_code_action_shape() {
-    let real = agent_loop::action::CodeAction::Bash { command: "echo hi".to_string() };
+    let real = agent_loop::action::CodeAction::Bash {
+        command: "echo hi".to_string(),
+    };
     let spec = ActionSpec::from(&real);
     roundtrip(&spec);
     let back: agent_loop::action::CodeAction = spec.into();
@@ -108,7 +122,11 @@ fn context_bundle_round_trips() {
 
 #[test]
 fn action_receipt_and_effect_status_round_trip_all_three_states() {
-    for status in [EffectStatus::Unsupported, EffectStatus::Failed, EffectStatus::Succeeded] {
+    for status in [
+        EffectStatus::Unsupported,
+        EffectStatus::Failed,
+        EffectStatus::Succeeded,
+    ] {
         let receipt = ActionReceipt {
             id: "receipt-1".to_string(),
             session_id: "sess-1".to_string(),
@@ -132,8 +150,12 @@ fn action_receipt_and_effect_status_round_trip_all_three_states() {
 fn capability_round_trips_all_contract_verdict_variants() {
     for contract_verdict in [
         ContractVerdict::Pass,
-        ContractVerdict::Fail { reasons: vec!["accuracy below floor".to_string()] },
-        ContractVerdict::Inconclusive { reason: "not enough witnesses".to_string() },
+        ContractVerdict::Fail {
+            reasons: vec!["accuracy below floor".to_string()],
+        },
+        ContractVerdict::Inconclusive {
+            reason: "not enough witnesses".to_string(),
+        },
     ] {
         roundtrip(&Capability {
             id: "cap-1".to_string(),
