@@ -60,6 +60,59 @@ host (`gitlab.tas.twn.network`) and needs access to it. Cargo loads every
 workspace member when it resolves, so the missing paths also break
 `cargo build -p verdict` until they exist.
 
+### Verified build recipe (verdict + verdict-derive)
+
+Verified on 2026-10-30 against the real git dependencies (no stubs), with the
+`verdict-companion` member left out of the workspace in a scratch copy
+(`members = ["verdict", "verdict-derive"]`), the committed `Cargo.lock` removed
+and regenerated, and `RUSTFLAGS="-D warnings"` as in `.github/workflows/ci.yml`:
+
+```sh
+export CARGO_NET_GIT_FETCH_WITH_CLI=true   # cargo's libgit2 cannot fetch a bare rev from GitHub
+cargo check --workspace --all-targets      # ok
+cargo build --all-targets                  # ok
+cargo test --workspace                     # verdict: 5 passed, 0 failed; verdict-derive: 0 tests; 0 doc-tests
+cargo clippy --workspace --all-targets -- -D warnings   # clean
+cargo fmt --all -- --check                 # clean (after formatting examples/orca_triage.rs)
+```
+
+Two things in the dependency graph were not reachable from the verification
+machine and were redirected with a private git `url.<new>.insteadOf` rewrite
+(nothing committed): `github.com/Ptyktos/transcode` (read from
+`github.com/webfold-ai/transcode`) and `github.com/Ptyktos/apeiron.git`
+(a crate that `hashtrinity` pins by revision; read from the `hashtrinity`
+repository). The committed `Cargo.lock` still pins `modelfold` d133c1a, whose
+`hashtrinity` dependency points at the unreachable `gitlab.tas.twn.network`
+host, so it has to be regenerated (`cargo update`) before it works anywhere
+else; it was not regenerated in this repository because the lockfile also has
+to cover `verdict-companion`, which cannot be resolved yet (see below).
+
+`verdict-companion` was NOT built. `agent-loop` is not available (the
+`github.com/Ptyktos/agent-loop` repository is not accessible with the
+credentials used for the verification, and `conduit` pins it at
+`59ea740bb8d9f468d34585c200e10aab2e4a013c`), and its manifest still uses
+sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
+
+### What CI needs
+
+`ci.yml` runs `cargo check/test/clippy --workspace`, which loads
+`verdict-companion` and so fails until its dependencies resolve. Also, every
+`Ptyktos/*` and `webfold-ai/*` dependency is private. CI therefore needs a
+read-only token secret (for example `GH_DEPS_TOKEN`, a fine-grained personal
+access token or GitHub App token created by the repository owner with
+`Contents: read` on `Ptyktos/modelfold`, `Ptyktos/hashtrinity`,
+`Ptyktos/guardfold`, `Ptyktos/transcode` (or its replacement) and the other
+private repositories in the resolved graph), configured before the cargo step:
+
+```yaml
+- run: git config --global url."https://x-access-token:${{ secrets.GH_DEPS_TOKEN }}@github.com/".insteadOf "https://github.com/"
+- run: cargo test --workspace
+  env:
+    CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+```
+
+That secret does not exist yet; this repository does not contain one.
+
 The `verdict` crate itself depends on `verdict-derive` (in this repo) and on
 `modelfold` from `https://github.com/Ptyktos/modelfold`.
 
