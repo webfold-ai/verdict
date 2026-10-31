@@ -9,15 +9,17 @@
 //! fixture binary this demo shells out to), then
 //! `cargo run -p verdict-companion --example observation_demo -- <path-to-echo_mcp_fixture-binary>`.
 
-use conduit::federation::{build_catalog, call_federated, spawn_upstreams, McpConfig, McpLocalConfig};
+use conduit::federation::{
+    build_catalog, call_federated, spawn_upstreams, McpConfig, McpLocalConfig,
+};
 use hashtrinity::Table;
 use verdict_companion::contracts::{ActionReceipt, EffectStatus, Observation};
 
 #[tokio::main]
 async fn main() {
-    let fixture_path = std::env::args().nth(1).unwrap_or_else(|| {
-        "/home/ctown/.cache/cargo-target/debug/echo_mcp_fixture".to_string()
-    });
+    let fixture_path = std::env::args()
+        .nth(1)
+        .unwrap_or_else(|| "/home/ctown/.cache/cargo-target/debug/echo_mcp_fixture".to_string());
 
     let mut servers = Table::new();
     servers.insert(
@@ -54,9 +56,14 @@ async fn main() {
     // ONE real local MCP observation crossing Conduit into the demo (T0 done-bar #2).
     if let Some(entry) = catalog.first() {
         let prefixed = entry.prefixed_name.clone();
-        let raw = call_federated(&catalog, &mut upstreams, &prefixed, serde_json::json!({"text": "hello from T0"}))
-            .await
-            .map(|r| r.map_err(|e| e.to_string()));
+        let raw = call_federated(
+            &catalog,
+            &mut upstreams,
+            &prefixed,
+            serde_json::json!({"text": "hello from T0"}),
+        )
+        .await
+        .map(|r| r.map_err(|e| e.to_string()));
         let now = std::time::SystemTime::now()
             .duration_since(std::time::UNIX_EPOCH)
             .unwrap()

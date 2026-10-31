@@ -73,13 +73,33 @@ impl Observation {
 /// consumed by syndesi, not a new one.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ActionSpec {
-    Read { paths: Vec<String> },
-    Write { path: String, content: String },
-    Edit { path: String, old_string: String, new_string: String },
-    Glob { pattern: String, root: String },
-    Grep { pattern: String, include: Option<String>, root: String },
-    Bash { command: String },
-    Think { thought: String },
+    Read {
+        paths: Vec<String>,
+    },
+    Write {
+        path: String,
+        content: String,
+    },
+    Edit {
+        path: String,
+        old_string: String,
+        new_string: String,
+    },
+    Glob {
+        pattern: String,
+        root: String,
+    },
+    Grep {
+        pattern: String,
+        include: Option<String>,
+        root: String,
+    },
+    Bash {
+        command: String,
+    },
+    Think {
+        thought: String,
+    },
 }
 
 impl From<&agent_loop::action::CodeAction> for ActionSpec {
@@ -88,11 +108,25 @@ impl From<&agent_loop::action::CodeAction> for ActionSpec {
         match a.clone() {
             CA::Read { paths } => ActionSpec::Read { paths },
             CA::Write { path, content } => ActionSpec::Write { path, content },
-            CA::Edit { path, old_string, new_string } => {
-                ActionSpec::Edit { path, old_string, new_string }
-            }
+            CA::Edit {
+                path,
+                old_string,
+                new_string,
+            } => ActionSpec::Edit {
+                path,
+                old_string,
+                new_string,
+            },
             CA::Glob { pattern, root } => ActionSpec::Glob { pattern, root },
-            CA::Grep { pattern, include, root } => ActionSpec::Grep { pattern, include, root },
+            CA::Grep {
+                pattern,
+                include,
+                root,
+            } => ActionSpec::Grep {
+                pattern,
+                include,
+                root,
+            },
             CA::Bash { command } => ActionSpec::Bash { command },
             CA::Think { thought } => ActionSpec::Think { thought },
         }
@@ -105,11 +139,25 @@ impl From<ActionSpec> for agent_loop::action::CodeAction {
         match a {
             ActionSpec::Read { paths } => CA::Read { paths },
             ActionSpec::Write { path, content } => CA::Write { path, content },
-            ActionSpec::Edit { path, old_string, new_string } => {
-                CA::Edit { path, old_string, new_string }
-            }
+            ActionSpec::Edit {
+                path,
+                old_string,
+                new_string,
+            } => CA::Edit {
+                path,
+                old_string,
+                new_string,
+            },
             ActionSpec::Glob { pattern, root } => CA::Glob { pattern, root },
-            ActionSpec::Grep { pattern, include, root } => CA::Grep { pattern, include, root },
+            ActionSpec::Grep {
+                pattern,
+                include,
+                root,
+            } => CA::Grep {
+                pattern,
+                include,
+                root,
+            },
             ActionSpec::Bash { command } => CA::Bash { command },
             ActionSpec::Think { thought } => CA::Think { thought },
         }
@@ -244,7 +292,10 @@ impl ActionReceipt {
     ) -> Self {
         let effect_status = EffectStatus::from_dispatch(result);
         let (data, error) = match result {
-            None => (String::new(), Some("no such tool in the federated catalog".to_string())),
+            None => (
+                String::new(),
+                Some("no such tool in the federated catalog".to_string()),
+            ),
             Some(Ok(body)) => (body.clone(), None),
             Some(Err(e)) => (String::new(), Some(e.to_string())),
         };
@@ -363,9 +414,15 @@ mod tests {
         let unsupported: Option<Result<String, String>> = None;
         let failed: Option<Result<String, String>> = Some(Err("boom".to_string()));
         let succeeded: Option<Result<String, String>> = Some(Ok("ok".to_string()));
-        assert_eq!(EffectStatus::from_dispatch(&unsupported), EffectStatus::Unsupported);
+        assert_eq!(
+            EffectStatus::from_dispatch(&unsupported),
+            EffectStatus::Unsupported
+        );
         assert_eq!(EffectStatus::from_dispatch(&failed), EffectStatus::Failed);
-        assert_eq!(EffectStatus::from_dispatch(&succeeded), EffectStatus::Succeeded);
+        assert_eq!(
+            EffectStatus::from_dispatch(&succeeded),
+            EffectStatus::Succeeded
+        );
     }
 
     #[test]
@@ -389,6 +446,9 @@ mod tests {
             ram_bytes: None,
             synthetic: true,
         };
-        assert!(row.synthetic, "this row is illustrative, not measured -- must say so");
+        assert!(
+            row.synthetic,
+            "this row is illustrative, not measured -- must say so"
+        );
     }
 }

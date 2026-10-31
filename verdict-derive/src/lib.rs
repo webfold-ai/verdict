@@ -58,7 +58,9 @@ pub fn derive_choice(input: TokenStream) -> TokenStream {
 
     let n = variant_idents.len();
     if n < 2 {
-        panic!("#[derive(Choice)] on `{name}` needs at least 2 variants — one variant is not a choice");
+        panic!(
+            "#[derive(Choice)] on `{name}` needs at least 2 variants — one variant is not a choice"
+        );
     }
 
     let indices = 0usize..n;
