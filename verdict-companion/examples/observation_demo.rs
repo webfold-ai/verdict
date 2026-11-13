@@ -12,7 +12,7 @@
 use conduit::federation::{
     build_catalog, call_federated, spawn_upstreams, McpConfig, McpLocalConfig,
 };
-use hashtrinity::Table;
+use apeiron::map::hashtrinity::Table;
 use verdict_companion::contracts::{ActionReceipt, EffectStatus, Observation};
 
 #[tokio::main]
