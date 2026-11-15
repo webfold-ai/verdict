@@ -100,7 +100,7 @@ sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
 `Ptyktos/*` and `webfold-ai/*` dependency is private. CI therefore needs a
 read-only token secret (for example `GH_DEPS_TOKEN`, a fine-grained personal
 access token or GitHub App token created by the repository owner with
-`Contents: read` on `Ptyktos/modelfold`,
+`Contents: read` on `webfold-ai/modelfold`,
 `Ptyktos/guardfold`, `Ptyktos/transcode` (or its replacement) and the other
 private repositories in the resolved graph), configured before the cargo step:
 
@@ -114,7 +114,7 @@ private repositories in the resolved graph), configured before the cargo step:
 That secret does not exist yet; this repository does not contain one.
 
 The `verdict` crate itself depends on `verdict-derive` (in this repo) and on
-`modelfold` from `https://github.com/Ptyktos/modelfold`.
+`modelfold` from `https://github.com/webfold-ai/modelfold`.
 
 ## Use
 
@@ -171,7 +171,7 @@ outside:
 
 ## See also
 
-- [`Ptyktos/modelfold`](https://github.com/Ptyktos/modelfold) — the
+- [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the
   classifier tim wraps
 - [`Ptyktos/sangsec`](https://github.com/Ptyktos/sangsec) — emits a
   signed `AuthorizerVerdict` for each tim call
