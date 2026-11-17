@@ -51,12 +51,12 @@ and `verdict-companion/Cargo.toml` declares these dependencies:
 agent-loop = { path = "../../twn-group/agent-loop" }
 conduit = { path = "../../conduit" }
 telos-policy = { path = "../../twn-group/telos/telos-policy" }
-hashtrinity = { git = "https://gitlab.tas.twn.network/twn/ptyktos/hashtrinity.git", branch = "main", features = ["derive"] }
+apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "1c3d4a1da565cde409f6f3cb343086aa6853eb9c" }
 ```
 
 The three `path` entries are resolved relative to `verdict-companion/` and must
-exist there. The `hashtrinity` entry is a git dependency on a private GitLab
-host (`gitlab.tas.twn.network`) and needs access to it. Cargo loads every
+exist there. The `apeiron` entry is a git dependency on a public GitHub repository
+and needs no extra access. Cargo loads every
 workspace member when it resolves, so the missing paths also break
 `cargo build -p verdict` until they exist.
 
@@ -100,7 +100,7 @@ sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
 `Ptyktos/*` and `webfold-ai/*` dependency is private. CI therefore needs a
 read-only token secret (for example `GH_DEPS_TOKEN`, a fine-grained personal
 access token or GitHub App token created by the repository owner with
-`Contents: read` on `Ptyktos/modelfold`, `Ptyktos/hashtrinity`,
+`Contents: read` on `webfold-ai/modelfold`,
 `Ptyktos/guardfold`, `Ptyktos/transcode` (or its replacement) and the other
 private repositories in the resolved graph), configured before the cargo step:
 
@@ -114,7 +114,7 @@ private repositories in the resolved graph), configured before the cargo step:
 That secret does not exist yet; this repository does not contain one.
 
 The `verdict` crate itself depends on `verdict-derive` (in this repo) and on
-`modelfold` from `https://github.com/Ptyktos/modelfold`.
+`modelfold` from `https://github.com/webfold-ai/modelfold`.
 
 ## Use
 
@@ -171,7 +171,7 @@ outside:
 
 ## See also
 
-- [`Ptyktos/modelfold`](https://github.com/Ptyktos/modelfold) — the
+- [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the
   classifier tim wraps
 - [`Ptyktos/sangsec`](https://github.com/Ptyktos/sangsec) — emits a
   signed `AuthorizerVerdict` for each tim call

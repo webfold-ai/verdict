@@ -15,9 +15,9 @@ verdict-derive = { path = "../verdict-derive" }
 # currently has a real, pre-existing duplicate TOML key that breaks
 # resolution for anyone depending on the monorepo path at all — not
 # something to fix by patching someone else's monorepo from here. tim has no
-# other consumers yet (unlike hashtrinity, which conduit AND bedrock both
+# other consumers yet (unlike apeiron's Table, which conduit AND bedrock both
 # needed to agree on), so there's no duplicate-instance risk in picking the
 # clean, standalone, independently-verified-buildable extraction instead.
-modelfold = { git = "https://github.com/Ptyktos/modelfold" }
+modelfold = { git = "https://github.com/webfold-ai/modelfold", rev = "1c19cc8c98b48834e72b325c8a172543190d6ad6" }
 
 [dev-dependencies]
