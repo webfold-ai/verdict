@@ -207,7 +207,7 @@ Numbers quoted here are measured outputs of merged `main` commits, not projectio
 - **Lucas 'Paperboy' Rose-Winters** — creator of `apeiron` and the machine-proof framework whose identities verdict checks; his work inspired and underpins this crate.
 - **Clay Townsend** — co-author of the pre-print and of the evidence/claim methodology.
 - **Clay Townsend** and **Liam Lloyd** — core of the pre-print and of the benchmark narrative.
-- **Webfold AI** (Hobart, Tasmania, Australia) — platform integration, production services,
+- **Webfold AI** (Launceston, Tasmania, Australia) — platform integration, production services,
   release engineering, and the business framing.
 
 ## License
