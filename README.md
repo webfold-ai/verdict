@@ -1,6 +1,6 @@
-# verdict — tim
+# verdict
 
-tim — typed decision layer over `modelfold::auto`. Self-hosted, no cloud.
+A typed decision layer over `modelfold::auto`. Self-hosted, no cloud.
 
 ## What it is
 
