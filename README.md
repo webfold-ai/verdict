@@ -179,3 +179,43 @@ outside:
 ## License
 
 SPDX: `Apache-2.0`. Ptyktos substrate.
+
+<!-- webfold-release:start -->
+## What this is
+
+**Verdict** is the evaluation plane: it scores folds, checks the claims a run makes about itself, and records the evidence a reviewer needs to trust a number.
+
+## Quick start
+
+```bash
+cargo test --release
+```
+
+## Status
+
+Merged on `main`: evidence capture and claim checking for the published benchmark suite.
+
+## Reproducing the published numbers
+
+The MLCommons atlas, the fleet benchmark, and the pre-print's tables are reproduced by the
+`webfold-ai/peregrine` package (private during the release window): one setup script, one test runner,
+and a setup guide that names the dataset, the hardware tiers, and the expected values per tier.
+Numbers quoted here are measured outputs of merged `main` commits, not projections.
+
+## Authors and attribution
+
+- **Lucas 'Paperboy' Rose-Winters** — creator of `apeiron` and the machine-proof framework whose identities verdict checks; his work inspired and underpins this crate.
+- **Clay Townsend** — co-author of the pre-print and of the evidence/claim methodology.
+- **Clay Townsend** and **Liam Lloyd** — core of the pre-print and of the benchmark narrative.
+- **Webfold AI** (Launceston, Tasmania, Australia) — platform integration, production services,
+  release engineering, and the business framing.
+
+## License
+
+See `LICENSE` in this repository. Third-party datasets and models keep their own terms; the
+reproduction guide names each one and where its licence applies.
+
+## Part of
+
+**Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>
+<!-- webfold-release:end -->
