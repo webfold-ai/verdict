@@ -78,8 +78,8 @@ cargo fmt --all -- --check                 # clean (after formatting examples/or
 
 Two things in the dependency graph were not reachable from the verification
 machine and were redirected with a private git `url.<new>.insteadOf` rewrite
-(nothing committed): `github.com/Ptyktos/transcode` (read from
-`github.com/webfold-ai/transcode`) and `github.com/Ptyktos/apeiron.git`
+(nothing committed): `github.com/Webfold AI/transcode` (read from
+`github.com/webfold-ai/transcode`) and `github.com/Webfold AI/apeiron.git`
 (a crate that `hashtrinity` pins by revision; read from the `hashtrinity`
 repository). The committed `Cargo.lock` still pins `modelfold` d133c1a, whose
 `hashtrinity` dependency points at the unreachable `gitlab.tas.twn.network`
@@ -88,7 +88,7 @@ else; it was not regenerated in this repository because the lockfile also has
 to cover `verdict-companion`, which cannot be resolved yet (see below).
 
 `verdict-companion` was NOT built. `agent-loop` is not available (the
-`github.com/Ptyktos/agent-loop` repository is not accessible with the
+`github.com/Webfold AI/agent-loop` repository is not accessible with the
 credentials used for the verification, and `conduit` pins it at
 `59ea740bb8d9f468d34585c200e10aab2e4a013c`), and its manifest still uses
 sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
@@ -97,11 +97,11 @@ sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
 
 `ci.yml` runs `cargo check/test/clippy --workspace`, which loads
 `verdict-companion` and so fails until its dependencies resolve. Also, every
-`Ptyktos/*` and `webfold-ai/*` dependency is private. CI therefore needs a
+`Webfold AI/*` and `webfold-ai/*` dependency is private. CI therefore needs a
 read-only token secret (for example `GH_DEPS_TOKEN`, a fine-grained personal
 access token or GitHub App token created by the repository owner with
 `Contents: read` on `webfold-ai/modelfold`,
-`Ptyktos/guardfold`, `Ptyktos/transcode` (or its replacement) and the other
+`Webfold AI/guardfold`, `Webfold AI/transcode` (or its replacement) and the other
 private repositories in the resolved graph), configured before the cargo step:
 
 ```yaml
@@ -130,7 +130,7 @@ enum Department {
     Technical,
 }
 
-fn main() -> Result<(), verdict::Error> {
+fn main()-> Result<(), verdict::Error> {
     let examples = vec![
         Example::new("my invoice is wrong, please refund me", Department::Billing),
         Example::new("charged twice for my subscription", Department::Billing),
@@ -173,12 +173,12 @@ outside:
 
 - [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the
   classifier tim wraps
-- [`Ptyktos/sangsec`](https://github.com/Ptyktos/sangsec) — emits a
+- [`Webfold AI/sangsec`](https://github.com/Webfold AI/sangsec) — emits a
   signed `AuthorizerVerdict` for each tim call
 
 ## License
 
-SPDX: `Apache-2.0`. Ptyktos substrate.
+SPDX: `Apache-2.0`. Webfold AI substrate.
 
 <!-- webfold-release:start -->
 ## What this is
@@ -204,7 +204,7 @@ Numbers quoted here are measured outputs of merged `main` commits, not projectio
 
 ## Upstream and attribution
 
-Extracted from the **fold monorepo** (`modelfold::auto`, Ptyktos, Apache-2.0) — the
+Extracted from the **fold monorepo** (`modelfold::auto`, Apache-2.0) — the
 upstream authors are credited in `LICENSE`/`NOTICE`.
 
 ## Authors and attribution
@@ -232,14 +232,14 @@ This repository is one part of the Webfold stack. The parts you need are **not**
 | what | where |
 |---|---|
 | **the evals** — one binary, 101 benchmarks, closed-form scoring, zero model calls in the judging path | [`webfold-ai/agent-evals`](https://github.com/webfold-ai/agent-evals) |
-| **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`Ptyktos/caretaker`](https://github.com/Ptyktos/caretaker) |
-| **the store** — the substrate; new storage code belongs here | [`Ptyktos/sangdb`](https://github.com/Ptyktos/sangdb), [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
+| **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`webfold-ai/caretaker`](https://github.com/webfold-ai/caretaker) |
+| **the store** — the substrate; new storage code belongs here | [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
 | **the training** — the distributed fleet and the Gram/RidgeFold shards | [`webfold-ai/webtrainer`](https://github.com/webfold-ai/webtrainer) |
-| **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`Ptyktos/seed-format`](https://github.com/Ptyktos/seed-format) |
+| **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`webfold-ai/seed-format`](https://github.com/webfold-ai/seed-format) |
 | **the serving** — the engine, the gateway and the admission guard | [`webfold-ai/peregrine-ng`](https://github.com/webfold-ai/peregrine-ng), [`webfold-ai/ai-gateway`](https://github.com/webfold-ai/ai-gateway), [`webfold-ai/guardfold`](https://github.com/webfold-ai/guardfold) |
-| **the statistics** — the monoid, the Gram, the significance tests | [`Ptyktos/statfold`](https://github.com/Ptyktos/statfold) |
-| **the product** — the engine, the API and the console | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold), [`webfold-ai/webfold-saas-api`](https://github.com/webfold-ai/webfold-saas-api), [`Ptyktos/ptyktos-webgui`](https://github.com/Ptyktos/ptyktos-webgui) |
-| **the agent** — the coding agent the harness adapters are written for | [`Ptyktos/ptyktos-coding-agent`](https://github.com/Ptyktos/ptyktos-coding-agent) |
+| **the statistics** — the monoid, the Gram, the significance tests | [`webfold-ai/statfold`](https://github.com/webfold-ai/statfold) |
+| **the product** — the engine | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold) |
+| **the agent** — the coding agent the harness adapters are written for | [`webfold-ai/webfold-coding-agent`](https://github.com/webfold-ai/webfold-coding-agent) |
 
 **The evals are the gate.** A change is measured by `agent-evals` (or by the benchmark
 harness in this repository), never by a private script:
