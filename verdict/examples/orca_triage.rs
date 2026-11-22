@@ -43,8 +43,8 @@ fn training_examples() -> Vec<Example<AgentSignal>> {
         ),
         // real, agent.lastAssistantMessage, state=done
         Example::new(
-            "Reverting the store-fix check - that one's NOT a simple duplicate-cleanup: \
-             the canonical sangdb repo still has 22 real compile errors even with its \
+            "Reverting the iotadb-fix check - that one's NOT a simple duplicate-cleanup: \
+             the canonical iotadb repo still has 22 real compile errors even with its \
              uncommitted fix applied, so collapsing it now would just break things.",
             AgentSignal::NeedsAttention,
         ),
@@ -57,7 +57,7 @@ fn training_examples() -> Vec<Example<AgentSignal>> {
         ),
         // real, agent.lastAssistantMessage, state=done
         Example::new(
-            "Wire's built and proven - 442/442 sangdb tests pass, including a full \
+            "Wire's built and proven - 442/442 iotadb tests pass, including a full \
              workflow lifecycle driven entirely through the new WF* RESP commands \
              (no direct Service calls): WFSTART, WFSIGNAL, WFPOLLWFTASK, \
              WFCOMPLETEWFTASK, WFPOLLACTIVITY, WFCOMPLETEACTIVITY",
