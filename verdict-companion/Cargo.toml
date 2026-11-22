@@ -7,16 +7,13 @@ description = "T0 contracts (Observation/CandidateAction/ContextBundle/ActionRec
 
 [dependencies]
 verdict = { path = "../verdict" }
-# Local sibling checkouts, not git pins -- this crate is integration glue for
-# THIS workspace's exact checkouts, not a portable published crate (same
-# reasoning verdict/Cargo.toml gives for choosing the standalone modelfold
-# extraction over the fold monorepo path).
-agent-loop = { path = "../../twn-group/agent-loop" }
-conduit = { path = "../../conduit" }
+# Pinned git dependencies on webfold-ai/telos (agent-loop is the package vendored at
+# telos-agent/vendor/agent_loop; telos-policy is a telos workspace member). One telos rev for both.
+agent-loop = { git = "https://github.com/webfold-ai/telos", rev = "9b01659e28b7821a849bc911709a34cfba63aec4" }
 # Real Cedar+GoRules/Zen authorization stack -- risk_gate.rs's tool-call risk
 # gate depends on it directly (own `verdict.tool.*` purpose namespace, does
 # NOT touch telos-client::agent_loop_gate's already-tested `TelosPolicyGate`).
-telos-policy = { path = "../../twn-group/telos/telos-policy" }
+telos-policy = { git = "https://github.com/webfold-ai/telos", rev = "9b01659e28b7821a849bc911709a34cfba63aec4" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 # MUST match conduit/Cargo.toml: `Table<K,V>` from two different SourceIds are two different types

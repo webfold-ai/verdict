@@ -38,27 +38,11 @@ in-process: no cloud call, no Ollama, no separate model-serving runtime.
 cargo build --release
 ```
 
-This does not succeed on a machine that lacks the sibling checkouts, because
-`verdict-companion` is a workspace member. The root `Cargo.toml` declares:
-
-```toml
-members = ["verdict", "verdict-derive", "verdict-companion"]
-```
-
-and `verdict-companion/Cargo.toml` declares these dependencies:
-
-```toml
-agent-loop = { path = "../../twn-group/agent-loop" }
-conduit = { path = "../../conduit" }
-telos-policy = { path = "../../twn-group/telos/telos-policy" }
-apeiron = { git = "https://github.com/webfold-ai/apeiron", rev = "1c3d4a1da565cde409f6f3cb343086aa6853eb9c" }
-```
-
-The three `path` entries are resolved relative to `verdict-companion/` and must
-exist there. The `apeiron` entry is a git dependency on a public GitHub repository
-and needs no extra access. Cargo loads every
-workspace member when it resolves, so the missing paths also break
-`cargo build -p verdict` until they exist.
+`verdict-companion` takes its telos dependencies (`agent-loop`, which is vendored inside
+`webfold-ai/telos`, and `telos-policy`) as git pins, and `apeiron` the same way. Those telos pins
+resolve only with access to that repository; `verdict` and `verdict-derive` need nothing private.
+Its `observation_demo` example was removed: it imported `conduit`, whose own manifest still
+points at repositories that no longer exist, so it could not build for anyone.
 
 ### Verified build recipe (verdict + verdict-derive)
 
