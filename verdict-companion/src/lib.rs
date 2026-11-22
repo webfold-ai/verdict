@@ -18,7 +18,7 @@
 //!   dependency on modelfold from this crate -- see that type's own doc).
 //! - `bedrock::context::DecisionVerdict` -- `Accepted / Rejected / Parked`,
 //!   a human/agent decision outcome. `bedrock` itself does not compile in
-//!   this workspace right now (113 pre-existing errors from sangdb API
+//!   this workspace right now (113 pre-existing errors from iotadb API
 //!   drift -- confirmed, unrelated to this crate). [`contracts::Observation`]
 //!   and a future `Decision` contract reuse `bedrock::context`'s field
 //!   *shape* (id/source/text/confidence/created_at/expires_at) as prior art,
