@@ -12,6 +12,7 @@
 use conduit::federation::{
     build_catalog, call_federated, spawn_upstreams, McpConfig, McpLocalConfig,
 };
+// `apeiron::map::hashtrinity` is apeiron's own in-tree module, not the retired crate.
 use apeiron::map::hashtrinity::Table;
 use verdict_companion::contracts::{ActionReceipt, EffectStatus, Observation};
 

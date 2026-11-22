@@ -16,11 +16,11 @@
 //!   Inconclusive{reason}`, a contract pass/fail check result. Mirrored here
 //!   as [`contracts::ContractVerdict`] (a serializable shadow, not a
 //!   dependency on modelfold from this crate -- see that type's own doc).
-//! - `bedrock::context::DecisionVerdict` -- `Accepted / Rejected / Parked`,
-//!   a human/agent decision outcome. `bedrock` itself does not compile in
-//!   this workspace right now (113 pre-existing errors from iotadb API
+//! - the decision verdict -- `Accepted / Rejected / Parked`,
+//!   a human/agent decision outcome. The crate that defined it does not compile in
+//!   this workspace right now (113 pre-existing errors from the old store API
 //!   drift -- confirmed, unrelated to this crate). [`contracts::Observation`]
-//!   and a future `Decision` contract reuse `bedrock::context`'s field
+//!   and a future `Decision` contract reuse the observation contract's field
 //!   *shape* (id/source/text/confidence/created_at/expires_at) as prior art,
 //!   without depending on the broken crate.
 //!

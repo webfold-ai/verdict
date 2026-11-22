@@ -194,9 +194,9 @@ fn escalation_engine() -> Result<Engine<EscalationRoute>, verdict::Error> {
 }
 
 /// A human-facing escalation record. Field shape matches
-/// `bedrock::context::Handoff` (id/title/from_session/summary/artifacts/
+/// the handoff contract (id/title/from_session/summary/artifacts/
 /// tasks/created_at) for the same reason [`crate::contracts::Observation`]
-/// matches `bedrock::context::Observation` -- reusing prior art's shape
+/// matches the observation contract -- reusing the shape the stack already uses
 /// without depending on the crate that doesn't compile standalone.
 #[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct Handoff {
