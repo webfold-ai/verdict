@@ -43,7 +43,7 @@ fn training_examples() -> Vec<Example<AgentSignal>> {
         ),
         // real, agent.lastAssistantMessage, state=done
         Example::new(
-            "Reverting the sangdb-fix check - that one's NOT a simple duplicate-cleanup: \
+            "Reverting the store-fix check - that one's NOT a simple duplicate-cleanup: \
              the canonical sangdb repo still has 22 real compile errors even with its \
              uncommitted fix applied, so collapsing it now would just break things.",
             AgentSignal::NeedsAttention,

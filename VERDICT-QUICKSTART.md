@@ -8,7 +8,7 @@ just prose — two ran live, end-to-end, against real data; the third is
 written and compiles but was blocked from a live run by an unrelated,
 pre-existing environment issue (disclosed, not hidden, in its own section):
 
-- `tim/verdict/examples/orca_triage.rs` — **ran live.** Classifies real,
+- `verdict/examples/orca_triage.rs` — **ran live.** Classifies real,
   live `orca worktree ps` agent status text as `NeedsAttention` vs
   `OnTrack`. 8/8 real messages classified correctly on inspection, including
   one flagged `Review` (genuinely ambiguous) rather than forced.
@@ -99,7 +99,7 @@ machine. The gap this recipe closes is ergonomics, not capability — see
 The prompt that actually works, verified live against two of the three examples above (webfold, orca):
 
 > "Wire a verdict typed decision into `<project>` for `<the specific
-> decision>`. Read `tim/VERDICT-QUICKSTART.md` and follow its six steps. Pull
+> decision>`. Read `VERDICT-QUICKSTART.md` and follow its six steps. Pull
 > the training examples from real text already in this repo (logs, docs,
 > fixtures, prior output) — do not invent example text. Show me the
 > `#[derive(Choice)]` enum, the example set with where each example's text
@@ -136,10 +136,9 @@ sourcing for review before committing to the wiring, which is where a rushed
   cudarc found` — `cudarc` (an existing optional GPU dependency, pinned in
   the committed `Cargo.lock` with a real checksum) has no local crates.io
   index cache entry in this sandbox; (2) online builds fail resolving
-  `sangsec`'s git dependency on `https://github.com/Ptyktos/tim` — that
+  the security crate's git dependency on `https://github.com/webfold-ai/modelfold` — that
   repository does not exist (name collision with this repo's own local
-  `tim/`, unrelated) — pulled in transitively via `bedrock` -> `memoryfold`
-  -> `sangsec`, even though `bedrock` is optional and outside the new
+  unrelated) — pulled in transitively through the older crates, even though those are optional and outside the new
   `verdict` feature entirely. `vocalize-rs/src/voice_intent.rs` and
   `vocalize-rs/examples/voice_intent_demo.rs` are written to the same
   pattern already proven live in the webfold and orca examples, but treat

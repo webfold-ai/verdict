@@ -5,6 +5,12 @@ edition.workspace = true
 license.workspace = true
 description = "T0 contracts (Observation/CandidateAction/ContextBundle/ActionReceipt/Capability/EvaluationRow) for the Verdict companion plan -- see .agent-work/verdict-handover-2026-09-21/{README,TASKS}.md."
 
+# Its own workspace: the sibling path dependencies below (agent-loop, conduit,
+# telos-policy) are local checkouts of a private monorepo, and `agent-loop` has no public
+# repository at all. Keeping this crate OUT of the parent workspace is what lets the two
+# published crates build and test for anyone who clones this repository.
+[workspace]
+
 [dependencies]
 verdict = { path = "../verdict" }
 # Local sibling checkouts, not git pins -- this crate is integration glue for
