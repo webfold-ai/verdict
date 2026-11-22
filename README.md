@@ -38,11 +38,11 @@ in-process: no cloud call, no Ollama, no separate model-serving runtime.
 cargo build --release
 ```
 
-`verdict-companion` takes its telos dependencies (`agent-loop`, which is vendored inside
-`webfold-ai/telos`, and `telos-policy`) as git pins, and `apeiron` the same way. Those telos pins
-resolve only with access to that repository; `verdict` and `verdict-derive` need nothing private.
-Its `observation_demo` example was removed: it imported `conduit`, whose own manifest still
-points at repositories that no longer exist, so it could not build for anyone.
+`verdict-companion` is excluded from this workspace and is its own workspace root: it takes
+`agent-loop` (vendored inside `webfold-ai/telos`) and `telos-policy` as git pins, which resolve only
+with access to that repository. `verdict` and `verdict-derive` build from public dependencies alone.
+Its `observation_demo` example was removed: it imported `conduit`, whose own manifest still points at
+repositories that no longer exist, so it could not build for anyone.
 
 ### Verified build recipe (verdict + verdict-derive)
 
