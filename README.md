@@ -158,3 +158,18 @@ If a benchmark you need does not exist there, add it there — not in a scratch 
 ## Part of
 
 **Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>
+
+## The faces, and what each one is NOT
+
+| face | it is | it is **not** |
+|---|---|---|
+| `Engine<T>::distill(&[Example<T>])` | the training step: fold the labelled examples into a read for a **typed** answer space `T` | not an optimisation loop. No epochs, no gradients, no learning rate; a second corpus is a second `distill` over the union |
+| `Engine::<T>::decide(&str) -> Verdict<T>` | the decision: one pass over the input, one read | not a chat completion. It returns a *verdict*, not tokens |
+| `Verdict<T>` | three-way: `act` (answer), `escalate` (I do not know), `best_guess` (the closest thing) | not a confidence float. `is_act`/`is_escalate`/`best_guess` are the API; a caller decides what "escalate" costs |
+| `Example<T>::new(state, answer)` | one labelled state | not a prompt/completion pair with a loss attached; `T` is whatever your enum is |
+
+**Where this sits in the stack**: `verdict` is the *decision* layer over `modelfold::auto`. It is not a
+server (`ai-gateway` serves), not a router (`guardfold::switchyard` routes), and not an admission gate
+(`guardfold::Guard` admits). If a task needs "should this go to a model at all", that is
+`guardfold::Guard`; if it needs "which model", that is `guardfold::switchyard`; if it needs "what is the
+answer, or tell me to escalate", it is this crate.
