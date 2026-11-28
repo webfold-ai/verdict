@@ -11,9 +11,9 @@ use serde::{Deserialize, Serialize};
 
 /// A sourced fact crossing into the system -- an MCP tool result, a file
 /// read, a screen observation, a retrieved memory record. Field shape
-/// matches `bedrock::context::Observation` (id/source/text/confidence/
+/// matches the observation contract used across the stack (id/source/text/confidence/
 /// created_at/expires_at) plus the session/tenant IDs TASKS.md's T0 spec
-/// requires and bedrock's version doesn't carry.
+/// requires and the older version doesn't carry.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Observation {
     pub id: String,

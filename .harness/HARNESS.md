@@ -1,6 +1,6 @@
 # Harness — T0 verdict-companion: implement contracts.rs, wire real Conduit MCP crossing demo, serde round-trip test
 
-repo: /home/ctown/projects/tim · phase: Planning
+repo: webfold-ai/verdict · phase: Planning
 
 status: **FRESH**
 

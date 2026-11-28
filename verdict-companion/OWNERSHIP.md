@@ -67,11 +67,11 @@ loosely scoped.
   `inject_lexigraph_upstream`/`SYNDESI_LEXIGRAPH_BIN` pattern — not attempted
   here to keep T0's own scope to contracts + one proof, not a second product
   integration.
-- `bedrock::context::{Observation,Decision,Handoff,Engram,LoopRun}` already
+- the context contract's `{Observation,Decision,Handoff,Engram,LoopRun}` already
   exists with a very similar field shape to this crate's `Observation` — see
   `crate::contracts` module docs for why this crate reimplements rather than
-  depends on it (bedrock doesn't compile standalone, 113 pre-existing
-  errors). If bedrock is ever fixed, reconciling these two shapes (not
+  depends on it (that crate doesn't compile standalone, 113 pre-existing
+  errors). If it is ever fixed, reconciling these two shapes (not
   maintaining two parallel `Observation` types forever) is real future work,
   not done here.
 - `TelosPolicyGate::check_full` is real and wired (`twn-group/telos/telos-client/

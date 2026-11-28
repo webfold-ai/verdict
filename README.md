@@ -1,106 +1,31 @@
-# verdict
+# `verdict`
 
-A typed decision layer over `modelfold::auto`. Self-hosted, no cloud.
+> A typed decision layer over `modelfold::auto`. Self-hosted, in process.
 
-## What it is
+`verdict` wraps `modelfold::auto::DualEngine` in a typed decision layer. You define an enum of answers with
+`#[derive(Choice)]`, distil an `Engine<T>` from labelled text examples, and ask it to decide on new text.
+Everything runs in the process: no cloud call, no Ollama, no separate model-serving runtime.
 
-verdict wraps `modelfold::auto::DualEngine` in a typed decision layer. You
-define an enum of answers with `#[derive(Choice)]`, distill an `Engine<T>` from
-labeled text examples, and ask it to decide on new text. Everything runs
-in-process: no cloud call, no Ollama, no separate model-serving runtime.
+## The types
 
-- **`Choice`** — a trait, implemented by `#[derive(Choice)]` (re-exported from
-  `verdict-derive`). Each variant carries a `#[verdict("...")]` description and
-  the enum carries `#[verdict(instructions = "...")]`. The derive provides
-  `variants()`, `class_index()` and `from_class_index()`.
-- **`Example<T>`** — one labeled example: `state: String` (the raw text) and
-  `answer: T` (the correct variant). Built with `Example::new(state, answer)`.
-- **`Engine<T>`** — `Engine::distill(&[Example<T>]) -> Result<Engine<T>, Error>`
-  to train, and `engine.decide(&str) -> Verdict<T>` to query.
-- **`Verdict<T>`** — `Act(T)`, `Review(T)` or `Escalate`. It maps
-  `DualEngine`'s `ConsensusVerdict` (see `verdict/src/lib.rs`, `Engine::decide`):
+| Type | What it is |
+|---|---|
+| **`Choice`** | The trait a decision answers with, implemented by `#[derive(Choice)]` (re-exported from `verdict-derive`). Each variant carries a `#[verdict("...")]` description; the enum carries `#[verdict(instructions = "...")]`. The derive provides `variants()`, `class_index()` and `from_class_index()` |
+| **`Example<T>`** | One labelled example: `state: String` (the raw text) and `answer: T`. Built with `Example::new(state, answer)` |
+| **`Engine<T>`** | `Engine::distill(&[Example<T>]) -> Result<Engine<T>, Error>` to train; `engine.decide(&str) -> Verdict<T>` to query |
+| **`Verdict<T>`** | `Act(T)`, `Review(T)` or `Escalate` — the mapping from the engine's `ConsensusVerdict` |
 
-  | `ConsensusVerdict` | `Verdict<T>` | Meaning |
-  |---|---|---|
-  | `Certain { class, .. }` | `Act(T)` | The two engines agree; act on `T`. |
-  | `Flagged { countlm_class, .. }` | `Review(T)` | They disagree; `T` is the CountLM guess and should be checked before acting. |
-  | `Deopt` | `Escalate` | No confident answer; fall through to the full, expensive call. |
+| `ConsensusVerdict` | `Verdict<T>` | Meaning |
+|---|---|---|
+| `Certain { class, .. }` | `Act(T)` | The two engines agree; act on `T` |
+| `Flagged { countlm_class, .. }` | `Review(T)` | They disagree; `T` is the CountLM guess and should be checked before acting |
+| `Deopt` | `Escalate` | No confident answer; fall through to the full, expensive call |
 
-  An out-of-range class index from the engine also becomes `Escalate`.
-  `Verdict` has `is_act()`, `is_escalate()` and `best_guess()` helpers.
-
-`Error` has one variant, `Error::Distill(String)`, which carries the message from
+An out-of-range class index from the engine also becomes `Escalate`. `Verdict` has `is_act()`, `is_escalate()`
+and `best_guess()` helpers. `Error` has one variant, `Error::Distill(String)`, which carries the message from
 `DualEngine::distill`.
 
-## Build
-
-```sh
-cargo build --release
-```
-
-`verdict-companion` is excluded from this workspace and is its own workspace root: it takes
-`agent-loop` (vendored inside `webfold-ai/telos`) and `telos-policy` as git pins, which resolve only
-with access to that repository. `verdict` and `verdict-derive` build from public dependencies alone.
-Its `observation_demo` example was removed: it imported `conduit`, whose own manifest still points at
-repositories that no longer exist, so it could not build for anyone.
-
-### Verified build recipe (verdict + verdict-derive)
-
-Verified on 2026-10-30 against the real git dependencies (no stubs), with the
-`verdict-companion` member left out of the workspace in a scratch copy
-(`members = ["verdict", "verdict-derive"]`), the committed `Cargo.lock` removed
-and regenerated, and `RUSTFLAGS="-D warnings"` as in `.github/workflows/ci.yml`:
-
-```sh
-export CARGO_NET_GIT_FETCH_WITH_CLI=true   # cargo's libgit2 cannot fetch a bare rev from GitHub
-cargo check --workspace --all-targets      # ok
-cargo build --all-targets                  # ok
-cargo test --workspace                     # verdict: 5 passed, 0 failed; verdict-derive: 0 tests; 0 doc-tests
-cargo clippy --workspace --all-targets -- -D warnings   # clean
-cargo fmt --all -- --check                 # clean (after formatting examples/orca_triage.rs)
-```
-
-Two things in the dependency graph were not reachable from the verification
-machine and were redirected with a private git `url.<new>.insteadOf` rewrite
-(nothing committed): `github.com/Webfold AI/transcode` (read from
-`github.com/webfold-ai/transcode`) and `github.com/Webfold AI/apeiron.git`
-(a crate that `hashtrinity` pins by revision; read from the `hashtrinity`
-repository). The committed `Cargo.lock` still pins `modelfold` d133c1a, whose
-`hashtrinity` dependency points at the unreachable `gitlab.tas.twn.network`
-host, so it has to be regenerated (`cargo update`) before it works anywhere
-else; it was not regenerated in this repository because the lockfile also has
-to cover `verdict-companion`, which cannot be resolved yet (see below).
-
-`verdict-companion` was NOT built. `agent-loop` is not available (the
-`github.com/Webfold AI/agent-loop` repository is not accessible with the
-credentials used for the verification, and `conduit` pins it at
-`59ea740bb8d9f468d34585c200e10aab2e4a013c`), and its manifest still uses
-sibling `path` dependencies and the `gitlab.tas.twn.network` URL.
-
-### What CI needs
-
-`ci.yml` runs `cargo check/test/clippy --workspace`, which loads
-`verdict-companion` and so fails until its dependencies resolve. Also, every
-`Webfold AI/*` and `webfold-ai/*` dependency is private. CI therefore needs a
-read-only token secret (for example `GH_DEPS_TOKEN`, a fine-grained personal
-access token or GitHub App token created by the repository owner with
-`Contents: read` on `webfold-ai/modelfold`,
-`Webfold AI/guardfold`, `Webfold AI/transcode` (or its replacement) and the other
-private repositories in the resolved graph), configured before the cargo step:
-
-```yaml
-- run: git config --global url."https://x-access-token:${{ secrets.GH_DEPS_TOKEN }}@github.com/".insteadOf "https://github.com/"
-- run: cargo test --workspace
-  env:
-    CARGO_NET_GIT_FETCH_WITH_CLI: "true"
-```
-
-That secret does not exist yet; this repository does not contain one.
-
-The `verdict` crate itself depends on `verdict-derive` (in this repo) and on
-`modelfold` from `https://github.com/webfold-ai/modelfold`.
-
-## Use
+## Use it
 
 ```rust
 use verdict::{Choice, Engine, Example, Verdict};
@@ -114,7 +39,7 @@ enum Department {
     Technical,
 }
 
-fn main()-> Result<(), verdict::Error> {
+fn main() -> Result<(), verdict::Error> {
     let examples = vec![
         Example::new("my invoice is wrong, please refund me", Department::Billing),
         Example::new("charged twice for my subscription", Department::Billing),
@@ -136,97 +61,79 @@ fn main()-> Result<(), verdict::Error> {
 }
 ```
 
-The example mirrors `engine_distills_and_decides_end_to_end` in
-`verdict/src/lib.rs`. It is checked against the signatures in that file, not
-compiled in this repo.
+This mirrors `engine_distills_and_decides_end_to_end` in `verdict/src/lib.rs`, and the signatures are checked
+against that file by the crate's tests.
 
-`Engine::distill` uses a fixed configuration; nothing is tunable from the
-outside:
+## What the distil does, exactly
 
-- It builds the `DualEngine` with n-gram orders `[3, 4]` and `k = 64`, and
-  `DistillConfig` with `holdout_frac: 0.0`.
-- It needs **at least 4 examples**. Fewer returns `Error::Distill`. Other
-  refusals from `DualEngine::distill`, such as too few distinct answers or a
-  projection that is too noisy, also come back as `Error::Distill`.
-- An engine is built in memory only. There is **no saved model**: no
-  serialization, no load/save, so it is retrained each time the process starts.
-- It reports **no holdout accuracy**. The holdout split is disabled, and the
-  API exposes no accuracy figure.
+`Engine::distill` uses a fixed configuration; nothing is tunable from the outside:
 
-## See also
+- it builds the `DualEngine` with n-gram orders `[3, 4]` and `k = 64`, and `DistillConfig` with
+  `holdout_frac: 0.0`;
+- it needs **at least 4 examples** — fewer returns `Error::Distill`. Other refusals from `DualEngine::distill`
+  (too few distinct answers, a projection that is too noisy) also come back as `Error::Distill`;
+- an engine is built **in memory only**. There is no saved model: no serialisation, no load/save, so it is
+  re-distilled each time the process starts;
+- it reports **no holdout accuracy**. The holdout split is disabled and the API exposes no accuracy figure.
 
-- [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the
-  classifier tim wraps
-- [`Webfold AI/sangsec`](https://github.com/Webfold AI/sangsec) — emits a
-  signed `AuthorizerVerdict` for each tim call
+## What this crate does not do
 
-## License
+- It does not call a model, and it does not serve one. It is a classifier over text, in process.
+- It does not persist an engine. If you need the engine to survive a restart, distil it again.
+- It does not report accuracy. If you need that number, measure it in `agent-evals`.
 
-SPDX: `Apache-2.0`. Webfold AI substrate.
+## Build and test
 
-<!-- webfold-release:start -->
-## What this is
-
-**Verdict** is the evaluation plane: it scores folds, checks the claims a run makes about itself, and records the evidence a reviewer needs to trust a number.
-
-## Quick start
-
-```bash
-cargo test --release
+```sh
+git clone https://github.com/webfold-ai/verdict.git
+cd verdict
+cargo build --release
+cargo test --workspace
 ```
 
-## Status
+The workspace holds the two published crates, `verdict` and `verdict-derive`. `verdict-companion` is in the tree
+but is **its own workspace root** (`exclude = ["verdict-companion"]`): it takes `agent-loop` (vendored inside
+`webfold-ai/telos`) and `telos-policy` as git pins on that repository, so it resolves only with access to it, and
+keeping it out of this workspace lets `verdict` and `verdict-derive` build from their own dependencies alone.
+Build it with `cargo build` inside `verdict-companion/`.
 
-Merged on `main`: evidence capture and claim checking for the published benchmark suite.
+The crates depend on private repositories (`webfold-ai/modelfold` and its transitive graph), so a build needs
+read access to them:
 
-## Reproducing the published numbers
+```sh
+git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf "https://github.com/"
+CARGO_NET_GIT_FETCH_WITH_CLI=true cargo test --workspace
+```
 
-The MLCommons atlas, the fleet benchmark, and the pre-print's tables are reproduced by the
-`webfold-ai/peregrine` package (private during the release window): one setup script, one test runner,
-and a setup guide that names the dataset, the hardware tiers, and the expected values per tier.
-Numbers quoted here are measured outputs of merged `main` commits, not projections.
+`CARGO_NET_GIT_FETCH_WITH_CLI=true` matters: cargo's built-in git client cannot fetch a bare revision from
+GitHub, and this graph pins bare revisions.
 
-## Upstream and attribution
+## State
 
-Extracted from the **fold monorepo** (`modelfold::auto`, Apache-2.0) — the
-upstream authors are credited in `LICENSE`/`NOTICE`.
+- `verdict` and `verdict-derive` build, test and lint clean; the CI workflow runs `cargo fmt --check`,
+  `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`.
+- There is **no published accuracy measurement** for this crate. The README states none, because none has been
+  taken on held-out data with a named baseline; the evals in `webfold-ai/agent-evals` are where such a number
+  belongs.
 
-## Authors and attribution
+## Part of the stack
 
-- **Lucas 'Paperboy' Rose-Winters** — creator of `apeiron` and the machine-proof framework whose identities verdict checks; his work inspired and underpins this crate.
-- **Clay Townsend** — co-author of the pre-print and of the evidence/claim methodology.
-- **Clay Townsend** and **Liam Lloyd** — core of the pre-print and of the benchmark narrative.
-- **Webfold AI** (Launceston, Tasmania, Australia) — platform integration, production services,
-  release engineering, and the business framing.
-
-## License
-
-See `LICENSE` in this repository. Third-party datasets and models keep their own terms; the
-reproduction guide names each one and where its licence applies.
-
-## Part of
-
-**Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>
-<!-- webfold-release:end -->
-
-## Where the rest of the stack lives
-
-This repository is one part of the Webfold stack. The parts you need are **not** here:
+This repository is one part of the Webfold AI stack. The parts you need are **not** here:
 
 | what | where |
 |---|---|
-| **the evals** — one binary, 101 benchmarks, closed-form scoring, zero model calls in the judging path | [`webfold-ai/agent-evals`](https://github.com/webfold-ai/agent-evals) |
+| **the evals** — one binary, closed-form scoring, no model calls in the judging path | [`webfold-ai/agent-evals`](https://github.com/webfold-ai/agent-evals) |
 | **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`webfold-ai/caretaker`](https://github.com/webfold-ai/caretaker) |
 | **the store** — the substrate; new storage code belongs here | [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
 | **the training** — the distributed fleet and the Gram/RidgeFold shards | [`webfold-ai/webtrainer`](https://github.com/webfold-ai/webtrainer) |
 | **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`webfold-ai/seed-format`](https://github.com/webfold-ai/seed-format) |
 | **the serving** — the engine, the gateway and the admission guard | [`webfold-ai/peregrine-ng`](https://github.com/webfold-ai/peregrine-ng), [`webfold-ai/ai-gateway`](https://github.com/webfold-ai/ai-gateway), [`webfold-ai/guardfold`](https://github.com/webfold-ai/guardfold) |
 | **the statistics** — the monoid, the Gram, the significance tests | [`webfold-ai/statfold`](https://github.com/webfold-ai/statfold) |
-| **the product** — the engine | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold) |
-| **the agent** — the coding agent the harness adapters are written for | [`webfold-ai/webfold-coding-agent`](https://github.com/webfold-ai/webfold-coding-agent) |
+| **the product** — the extraction engine | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold) |
+| **the HTTP substrate** — the small crates the API is composed of | [`Ptyktos/servelet`](https://github.com/Ptyktos/servelet) |
 
-**The evals are the gate.** A change is measured by `agent-evals` (or by the benchmark
-harness in this repository), never by a private script:
+**The evals are the gate.** A change is measured by `agent-evals` (or by the benchmark harness in this
+repository), never by a private script:
 
 ```sh
 git clone https://github.com/webfold-ai/agent-evals && cd agent-evals
@@ -235,5 +142,19 @@ cargo build --release
 ./target/release/agent_evals run <bench> --dataset=<file>.jsonl
 ```
 
-If a benchmark you need does not exist there, add it there — not in a scratch
-directory next to the code.
+If a benchmark you need does not exist there, add it there — not in a scratch directory next to the code.
+
+## See also
+
+- [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the classifier this layer wraps.
+- [`webfold-ai/talon`](https://github.com/webfold-ai/talon) — the signed authorization verdict that pairs with a
+  decision.
+- [`VERDICT-QUICKSTART.md`](./VERDICT-QUICKSTART.md) — the short operational path.
+
+## License, security, contributing
+
+[Apache-2.0](./LICENSE) · [`SECURITY.md`](./SECURITY.md)
+
+## Part of
+
+**Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>
