@@ -13,7 +13,7 @@ loosely scoped.
 
 | Task | Owns | Notes |
 |---|---|---|
-| **T0** (this crate) | `tim/verdict-companion/**` (new crate: `Cargo.toml`, `src/lib.rs`, `src/contracts.rs`, `examples/observation_demo.rs`, `tests/serde_roundtrip.rs`, this file) + `tim/Cargo.toml` (existing, edit — one line, added `verdict-companion` to `members`) | No edits to conduit/, agent-loop/, telos/, webfold/, syndesi/ source. |
+| **T0** (this crate) | `tim/verdict-companion/**` (new crate: `Cargo.toml`, `src/lib.rs`, `src/contracts.rs`, `tests/serde_roundtrip.rs`, this file) + `tim/Cargo.toml` (existing, edit — one line, added `verdict-companion` to `members`) | No edits to conduit/, agent-loop/, telos/, webfold/, syndesi/ source. |
 | **T1** | `AT-SPI2-cua/crates/{atspi-perception,uinput-action,mcp-server}/src/**` | Confirm the prior desktop session (`term_9b058497-f58b-4244-a6f7-c85d7bc8f937` per the handover's session list) has relinquished these files before editing — do not assume. |
 | **T2** | New compression/CCR adapter test files (path TBD by T2 under `ai-gateway/tests/` or `headroom/crates/headroom-core/tests/`) + `ai-gateway/src/pipelines/headroom_compress.rs` (existing, edit) | T0 (not T2) owns `ai-gateway`'s router registration/manifest — T2 does not touch `ai-gateway/src/pipelines/mod.rs` or `Cargo.toml`. |
 | **T3** | New Conduit context-query adapter (e.g. `conduit/src/context_query.rs`, new) + new Memoryfold retrieval adapter/tests (e.g. `memoryfold/src/context_retrieval.rs`, new) | Explicitly NOT `twn-group/syndesi/src/session.rs` or `main.rs` (that's T4/T0). Uses [`crate::contracts::ContextBundle`]/[`crate::contracts::EvidenceItem`] as the return shape. |

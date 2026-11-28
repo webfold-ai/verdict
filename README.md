@@ -92,10 +92,10 @@ cargo test --workspace
 ```
 
 The workspace holds the two published crates, `verdict` and `verdict-derive`. `verdict-companion` is in the tree
-but is **its own workspace**: it is integration glue for sibling checkouts that are not published (one of them
-has no public repository at all), so its path dependencies cannot resolve for anyone who clones this repository.
-While it was a member of this workspace, that broke resolution for every member — including the two crates
-above. It is built separately, in an environment that has those siblings.
+but is **its own workspace root** (`exclude = ["verdict-companion"]`): it takes `agent-loop` (vendored inside
+`webfold-ai/telos`) and `telos-policy` as git pins on that repository, so it resolves only with access to it, and
+keeping it out of this workspace lets `verdict` and `verdict-derive` build from their own dependencies alone.
+Build it with `cargo build` inside `verdict-companion/`.
 
 The crates depend on private repositories (`webfold-ai/modelfold` and its transitive graph), so a build needs
 read access to them:

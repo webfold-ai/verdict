@@ -1,11 +1,8 @@
 [workspace]
-# `verdict-companion` is integration glue for sibling checkouts that are NOT published
-# (`agent-loop` has no public repository), so it is its own workspace and is not part of
-# this build. Its path dependencies cannot resolve for anyone who clones this repo, and
-# while they were members they broke resolution for EVERY member, including the two
-# crates below. Build them with:
-#   cargo build -p verdict -p verdict-derive
 members = ["verdict", "verdict-derive"]
+# verdict-companion needs private telos pins: it is its own workspace root so `cargo build` here
+# resolves only public dependencies.
+exclude = ["verdict-companion"]
 resolver = "2"
 
 [workspace.package]
