@@ -1,15 +1,15 @@
-//! verdict — typed decision layer over `modelfold::auto`. Self-hosted, in-process,
+//! verdict — typed decision layer over `verdict::auto`. Self-hosted, in-process,
 //! no cloud call, no Ollama, no separate model-serving runtime.
 //!
 //! Mirrors the shape of `s1-rs`/`typesafe-rs` (`Choice`, a typed N-way
 //! decision, gated to `Act`/`Review`/`Escalate`) but wires the decision
-//! through `modelfold::auto::dual::{DualEngine, ConsensusVerdict}` instead of
+//! through `verdict::auto::dual::{DualEngine, ConsensusVerdict}` instead of
 //! a hosted API call. `ConsensusVerdict` is a fixed three-way verdict, not a
 //! float score — there is deliberately no `Policy::act(0.85).review(0.6)`
 //! threshold API here, because thresholding a discrete verdict against an
 //! arbitrary float would be decoration, not function. A float-confidence
 //! `Policy` becomes meaningful once a second backend wraps
-//! `modelfold::auto::AutoUnit::decide`'s `proba` field — see TIM-SPEC.md.
+//! `verdict::auto::AutoUnit::decide`'s `proba` field — see TIM-SPEC.md.
 
 // `verdict_derive`'s generated code refers to `::verdict::Choice` (an absolute path,
 // so it resolves the same way whether the macro is used from this crate's
@@ -17,7 +17,9 @@
 // path resolve from inside `verdict` itself.
 extern crate self as verdict;
 
-use modelfold::auto::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
+pub mod auto;
+
+use crate::auto::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
 
 pub use verdict_derive::Choice;
 
@@ -88,7 +90,7 @@ impl<T> Example<T> {
 
 #[derive(Debug)]
 pub enum Error {
-    /// `modelfold::auto::dual::DualEngine::distill` refused — not enough
+    /// `verdict::auto::dual::DualEngine::distill` refused — not enough
     /// examples, not enough distinct answers, or the projection is too
     /// noisy. The message is `DualEngine`'s own, unmodified.
     Distill(String),
