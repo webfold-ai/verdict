@@ -2,7 +2,7 @@
 //! the fold ecosystem, with its distillation model swapped for `boostfold`'s own GBM.
 //!
 //! Auto's pipeline has three separable roles this crate keeps separate on purpose:
-//! 1. **The admission guard** (`crate::Guard`) — a distribution-free, exchangeability-
+//! 1. **The admission guard** (`guardfold::guard::Guard`) — a distribution-free, exchangeability-
 //!    conditional coverage test over a trigram-Jaccard distance. NOT touched here: swapping a
 //!    learned model in for that test would silently drop the coverage guarantee (a GBM's output
 //!    is a probability, not a calibrated nonconformity score). Class-agnostic by construction — a

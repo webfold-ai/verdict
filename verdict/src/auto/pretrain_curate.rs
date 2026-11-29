@@ -179,7 +179,7 @@ pub fn diverse_sample(docs: &[String], r: usize, iters: usize, keep_n: usize) ->
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::CountLM;
+    use modelfold::CountLM;
 
     fn two_topic_corpus() -> Vec<String> {
         vec![

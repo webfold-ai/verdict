@@ -24,7 +24,7 @@
 // [lints.rust]). Scoped to the module rather than silenced crate-wide; document new public items.
 #![allow(missing_docs)]
 
-use crate::CountLM;
+use modelfold::CountLM;
 
 use crate::auto::{AutoUnit, Decision, DistillConfig, Witness};
 

@@ -98,7 +98,7 @@ pub fn self_improvement_action(verdict: ConsensusVerdict) -> SelfImprovementActi
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::CountLM;
+    use modelfold::CountLM;
 
     #[test]
     fn bootstrap_filter_drops_near_duplicates_of_the_seed_set() {
