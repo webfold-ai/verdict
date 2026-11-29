@@ -7,7 +7,7 @@ publish = false
 description = "Typed decision layer over modelfold::auto — self-hosted, no cloud, no Ollama."
 
 [dependencies]
-verdict-derive = { path = "../verdict-derive" }
+verdict-derive = { version = "0.1.0", path = "../verdict-derive" }
 # syndesi's own Cargo.toml still points at the OLD fold monorepo path for
 # modelfold (rev 2df319f), which we tried to match here for future-proofing
 # against a duplicate-instance split. That monorepo path turned out to be
@@ -19,6 +19,6 @@ verdict-derive = { path = "../verdict-derive" }
 # other consumers yet (unlike apeiron's Table, which conduit AND bedrock both
 # needed to agree on), so there's no duplicate-instance risk in picking the
 # clean, standalone, independently-verified-buildable extraction instead.
-modelfold = { git = "https://github.com/webfold-ai/modelfold", rev = "1c19cc8c98b48834e72b325c8a172543190d6ad6" }
+modelfold = { version = "0.1.0", git = "https://github.com/webfold-ai/modelfold", rev = "6b6189d45569337e05a6433ac63756ed8d81bad1" }
 
 [dev-dependencies]
