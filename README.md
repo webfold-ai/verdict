@@ -128,5 +128,3 @@ GitHub, and this graph pins bare revisions.
 
 [Apache-2.0](./LICENSE) · [`NOTICE`](./NOTICE) · [`ATTRIBUTION.md`](./ATTRIBUTION.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
-*Not legal advice. Lifted-code and licence findings need counsel review.*
-
