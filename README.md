@@ -93,8 +93,7 @@ cargo build --release
 cargo test --workspace
 ```
 
-The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io). The telos-side glue that
-used to live here (T0 contracts and the tool-call risk gate) is the `telos-verdict` crate in `webfold-ai/telos`.
+The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io).
 
 The crates depend on git dependencies hosted under `webfold-ai` (`autofold` and its graph:
 `guardfold`, `boostfold` (in-tree in autofold), `apeiron`, `wirefold`). A build needs all of them to be readable by you; if any
