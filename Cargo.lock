@@ -36,7 +36,7 @@ checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
 [[package]]
 name = "autofold"
 version = "0.1.0"
-source = "git+https://github.com/webfold-ai/autofold?rev=f651f9daef3b1e74c8a470f77548969835757fc5#f651f9daef3b1e74c8a470f77548969835757fc5"
+source = "git+https://github.com/webfold-ai/autofold?rev=9fe9e7e9b88f9eb2bc5de08a7aa4b50fd2eb5bd2#9fe9e7e9b88f9eb2bc5de08a7aa4b50fd2eb5bd2"
 dependencies = [
  "apeiron 0.1.0 (git+https://github.com/webfold-ai/apeiron?rev=b101b156b0924af19a8fd40dfcd5ab1ab7343ca6)",
  "blake3",
@@ -62,7 +62,7 @@ dependencies = [
 [[package]]
 name = "boostfold"
 version = "0.1.0"
-source = "git+https://github.com/webfold-ai/autofold?rev=f651f9daef3b1e74c8a470f77548969835757fc5#f651f9daef3b1e74c8a470f77548969835757fc5"
+source = "git+https://github.com/webfold-ai/autofold?rev=9fe9e7e9b88f9eb2bc5de08a7aa4b50fd2eb5bd2#9fe9e7e9b88f9eb2bc5de08a7aa4b50fd2eb5bd2"
 dependencies = [
  "apeiron 0.1.0 (git+https://github.com/webfold-ai/apeiron?rev=b101b156b0924af19a8fd40dfcd5ab1ab7343ca6)",
  "rayon",
