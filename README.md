@@ -93,11 +93,7 @@ cargo build --release
 cargo test --workspace
 ```
 
-The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io). `verdict-companion` is in the tree
-but is **its own workspace root** (`exclude = ["verdict-companion"]`): it takes `agent-loop` (vendored inside
-`webfold-ai/telos`) and `telos-policy` as git pins on that repository, so it resolves only with access to it, and
-keeping it out of this workspace lets `verdict` and `verdict-derive` build from their own dependencies alone.
-Build it with `cargo build` inside `verdict-companion/`.
+The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io).
 
 The crates depend on git dependencies hosted under `webfold-ai` (`autofold` and its graph:
 `guardfold`, `boostfold` (in-tree in autofold), `apeiron`, `wirefold`). A build needs all of them to be readable by you; if any

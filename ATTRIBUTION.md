@@ -1,7 +1,6 @@
 # Attribution
 
-Preview build. Priors, algorithms and dependencies behind this repository (`verdict` and `verdict-derive`; the
-`verdict-companion` directory is a separate workspace with its own dependency set and is not covered here).
+Preview build. Priors, algorithms and dependencies behind this repository (`verdict` and `verdict-derive`).
 
 Method: source headers and comments searched for `ported / adapted / based on / derived from / copied /
 vendored`; dependency table generated from the committed `Cargo.lock` with `cargo tree --locked -p verdict -e normal,build,dev --prefix none --format '{p}|{l}'`.
