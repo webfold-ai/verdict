@@ -2,38 +2,23 @@
 #
 # Run with: cargo deny check
 #
-# Mirrors the cargo-audit ignore list in .cargo/audit.toml — see comments
-# there for the rationale + upstream-bump tracking. The `supply-chain` job
-# in .github/workflows/supply-chain.yml is a BLOCKING gate on every PR
-# touching Rust. cargo-deny and cargo-audit run side-by-side:
+# cargo-deny and cargo-audit run side-by-side in .github/workflows/supply-chain.yml:
 #   - cargo-deny: banned licenses, banned sources, banned deps, yanked
 #     versions, advisory surface.
 #   - cargo-audit: rustsec advisory database (the canonical CVE feed for
 #     the Rust ecosystem).
 #
-# Together: the supply-chain gate enforces that this repository ships no known-vulnerable
-# dependency and no incompatible licence without an explicit exception. Both checks fail the PR.
+# This policy rejects advisory findings and copyleft licences in the resolved graph.
+# Successful metadata checks do not establish whole-repository source provenance.
 
 [advisories]
 version = 2
 yanked = "deny"
-ignore = [
-    # rsa Marvin-attack timing side-channel (sqlx-mysql transitive; no upstream fix).
-    "RUSTSEC-2023-0071",
-    # rustls-webpki reachable-panic in CRL parse (tonic/reqwest tls transitive).
-    "RUSTSEC-2026-0104",
-    # dlopen_derive unmaintained (fastembed transitive).
-    "RUSTSEC-2023-0051",
-    # rustls-pemfile unmaintained (tonic/reqwest transitive).
-    "RUSTSEC-2025-0134",
-    # rand unsound with custom logger in rng() (we don't install one).
-    "RUSTSEC-2026-0097",
-]
+ignore = []
 
 [licenses]
 version = 2
-# Allowed licenses — broad but excluding strong copyleft (we ship
-# server-side binaries, not redistributable libraries with mixed licensing).
+# Permissive licences only; server-side use does not justify copyleft exceptions.
 allow = [
     "MIT",
     "Apache-2.0",
@@ -44,7 +29,6 @@ allow = [
     "Unicode-3.0",
     "Unicode-DFS-2016",
     "Zlib",
-    "MPL-2.0", # weak copyleft on file basis — acceptable for server binaries
     "CDLA-Permissive-2.0",
     "CC0-1.0",
     "OpenSSL",
