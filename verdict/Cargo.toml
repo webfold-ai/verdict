@@ -4,21 +4,10 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-description = "Typed decision layer over modelfold::auto — self-hosted, no cloud, no Ollama."
+description = "Typed decision layer over autofold -- self-hosted, no cloud, no Ollama."
 
 [dependencies]
 verdict-derive = { version = "0.1.0", path = "../verdict-derive" }
-# syndesi's own Cargo.toml still points at the OLD fold monorepo path for
-# modelfold (rev 2df319f), which we tried to match here for future-proofing
-# against a duplicate-instance split. That monorepo path turned out to be
-# fragile on its own terms: cargo has to parse its ENTIRE workspace to
-# resolve any single member, and one unrelated member (opsfold/Cargo.toml)
-# currently has a real, pre-existing duplicate TOML key that breaks
-# resolution for anyone depending on the monorepo path at all — not
-# something to fix by patching someone else's monorepo from here. tim has no
-# other consumers yet (unlike apeiron's Table, which conduit AND bedrock both
-# needed to agree on), so there's no duplicate-instance risk in picking the
-# clean, standalone, independently-verified-buildable extraction instead.
-modelfold = { version = "0.1.0", git = "https://github.com/webfold-ai/modelfold", rev = "6b6189d45569337e05a6433ac63756ed8d81bad1" }
+autofold = { version = "0.1.0", git = "https://github.com/webfold-ai/autofold", rev = "f651f9daef3b1e74c8a470f77548969835757fc5" }
 
 [dev-dependencies]

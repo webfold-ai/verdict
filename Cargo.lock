@@ -3,6 +3,23 @@
 version = 4
 
 [[package]]
+name = "aho-corasick"
+version = "1.1.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+dependencies = [
+ "memchr",
+]
+
+[[package]]
+name = "apeiron"
+version = "0.1.0"
+source = "git+https://github.com/webfold-ai/apeiron?rev=b101b156b0924af19a8fd40dfcd5ab1ab7343ca6#b101b156b0924af19a8fd40dfcd5ab1ab7343ca6"
+dependencies = [
+ "libc",
+]
+
+[[package]]
 name = "apeiron"
 version = "0.1.0"
 source = "git+https://github.com/webfold-ai/apeiron?rev=e8dab3e1db6aa171c1981f75c59e46cfbc0e513a#e8dab3e1db6aa171c1981f75c59e46cfbc0e513a"
@@ -11,13 +28,78 @@ dependencies = [
 ]
 
 [[package]]
-name = "cast-cli-macro"
+name = "arrayvec"
+version = "0.7.9"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "47a64a0fd06e123e9e3cf3ad01432af17dcab8185e8023edcf184fe696f9675d"
+
+[[package]]
+name = "autofold"
 version = "0.1.0"
-source = "git+https://github.com/webfold-ai/modelfold?rev=6b6189d45569337e05a6433ac63756ed8d81bad1#6b6189d45569337e05a6433ac63756ed8d81bad1"
+source = "git+https://github.com/webfold-ai/autofold?rev=f651f9daef3b1e74c8a470f77548969835757fc5#f651f9daef3b1e74c8a470f77548969835757fc5"
 dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.119",
+ "apeiron 0.1.0 (git+https://github.com/webfold-ai/apeiron?rev=b101b156b0924af19a8fd40dfcd5ab1ab7343ca6)",
+ "blake3",
+ "boostfold",
+ "guardfold",
+ "regex",
+ "wirefold",
+]
+
+[[package]]
+name = "blake3"
+version = "1.8.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "64c0e36294adc8db531500e3f2b8ec75c4af9177271e9c6d33f93609d56e57cd"
+dependencies = [
+ "arrayvec",
+ "cc",
+ "cfg-if",
+ "constant_time_eq",
+ "cpufeatures",
+]
+
+[[package]]
+name = "boostfold"
+version = "0.1.0"
+source = "git+https://github.com/webfold-ai/autofold?rev=f651f9daef3b1e74c8a470f77548969835757fc5#f651f9daef3b1e74c8a470f77548969835757fc5"
+dependencies = [
+ "apeiron 0.1.0 (git+https://github.com/webfold-ai/apeiron?rev=b101b156b0924af19a8fd40dfcd5ab1ab7343ca6)",
+ "rayon",
+]
+
+[[package]]
+name = "cc"
+version = "1.12.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "95e45cf2980b2d467be49a9ed942c9179b701063a7ca3d037de7ee9bd67f8d66"
+dependencies = [
+ "find-msvc-tools",
+ "shlex",
+]
+
+[[package]]
+name = "cfg-if"
+version = "1.0.5"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "constant_time_eq"
+version = "0.6.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "144e7f1de087984240b7816d47f698b414979faa6f40839c5b86d6bd47db57b7"
+dependencies = [
+ "rustversion",
+]
+
+[[package]]
+name = "cpufeatures"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566"
+dependencies = [
+ "libc",
 ]
 
 [[package]]
@@ -52,15 +134,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
-name = "guardfold"
-version = "0.1.0"
-source = "git+https://github.com/webfold-ai/guardfold?rev=22a206048dc7b76c0bec5b3bce9ebb343a61d624#22a206048dc7b76c0bec5b3bce9ebb343a61d624"
+name = "find-msvc-tools"
+version = "0.1.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e44f110d1777dc6559a51e7d45083945ded4f1bf3305494350f693b6d20b9c8"
 
 [[package]]
-name = "itoa"
-version = "1.0.19"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+name = "guardfold"
+version = "0.1.0"
+source = "git+https://github.com/webfold-ai/guardfold?rev=1c40b98fd1cceae7b94696feb56eda70c29ee365#1c40b98fd1cceae7b94696feb56eda70c29ee365"
 
 [[package]]
 name = "libc"
@@ -73,23 +155,6 @@ name = "memchr"
 version = "2.8.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98"
-
-[[package]]
-name = "modelfold"
-version = "0.1.0"
-source = "git+https://github.com/webfold-ai/modelfold?rev=6b6189d45569337e05a6433ac63756ed8d81bad1#6b6189d45569337e05a6433ac63756ed8d81bad1"
-dependencies = [
- "apeiron",
- "cast-cli-macro",
- "guardfold",
- "libc",
- "rayon",
- "serde",
- "serde_json",
- "tokenizer",
- "transcode",
- "wirefold",
-]
 
 [[package]]
 name = "proc-macro2"
@@ -130,47 +195,45 @@ dependencies = [
 ]
 
 [[package]]
-name = "serde"
-version = "1.0.229"
+name = "regex"
+version = "1.13.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
 dependencies = [
- "serde_core",
- "serde_derive",
-]
-
-[[package]]
-name = "serde_core"
-version = "1.0.229"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
-dependencies = [
- "serde_derive",
-]
-
-[[package]]
-name = "serde_derive"
-version = "1.0.229"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 3.0.10",
-]
-
-[[package]]
-name = "serde_json"
-version = "1.0.154"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
-dependencies = [
- "itoa",
+ "aho-corasick",
  "memchr",
- "serde",
- "serde_core",
- "zmij",
+ "regex-automata",
+ "regex-syntax",
 ]
+
+[[package]]
+name = "regex-automata"
+version = "0.4.19"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+dependencies = [
+ "aho-corasick",
+ "memchr",
+ "regex-syntax",
+]
+
+[[package]]
+name = "regex-syntax"
+version = "0.8.12"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+
+[[package]]
+name = "rustversion"
+version = "1.0.23"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f"
+
+[[package]]
+name = "shlex"
+version = "2.0.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba"
 
 [[package]]
 name = "syn"
@@ -184,31 +247,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "syn"
-version = "3.0.10"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
-dependencies = [
- "proc-macro2",
- "quote",
- "unicode-ident",
-]
-
-[[package]]
-name = "tokenizer"
-version = "0.1.0"
-source = "git+https://github.com/webfold-ai/tokenizer?rev=e54d20eb33c23655da166ff2cc28331ed60ba43b#e54d20eb33c23655da166ff2cc28331ed60ba43b"
-dependencies = [
- "apeiron",
- "wirefold",
-]
-
-[[package]]
-name = "transcode"
-version = "0.1.0"
-source = "git+https://github.com/webfold-ai/transcode?rev=86f18808c43789c8c43f87f7f01f040318146e06#86f18808c43789c8c43f87f7f01f040318146e06"
-
-[[package]]
 name = "unicode-ident"
 version = "1.0.27"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -218,7 +256,7 @@ checksum = "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
 name = "verdict"
 version = "0.1.0"
 dependencies = [
- "modelfold",
+ "autofold",
  "verdict-derive",
 ]
 
@@ -228,7 +266,7 @@ version = "0.1.0"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn",
 ]
 
 [[package]]
@@ -236,7 +274,7 @@ name = "wirefold"
 version = "0.1.0"
 source = "git+https://github.com/webfold-ai/wirefold?rev=fdbad94b2ae9fbd9a03e5ade29fbc83529f7609f#fdbad94b2ae9fbd9a03e5ade29fbc83529f7609f"
 dependencies = [
- "apeiron",
+ "apeiron 0.1.0 (git+https://github.com/webfold-ai/apeiron?rev=e8dab3e1db6aa171c1981f75c59e46cfbc0e513a)",
  "wirefold_derive",
 ]
 
@@ -244,9 +282,3 @@ dependencies = [
 name = "wirefold_derive"
 version = "0.1.0"
 source = "git+https://github.com/webfold-ai/wirefold?rev=fdbad94b2ae9fbd9a03e5ade29fbc83529f7609f#fdbad94b2ae9fbd9a03e5ade29fbc83529f7609f"
-
-[[package]]
-name = "zmij"
-version = "1.0.23"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"

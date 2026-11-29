@@ -8,7 +8,7 @@ repo = "verdict"
 header = """
 # verdict
 
-A typed decision layer over modelfold::auto: define an enum of answers,
+A typed decision layer over autofold: define an enum of answers,
 distill an engine from labelled examples, and ask it to decide on new text.
 Runs in process - no cloud call, no separate serving runtime.
 """

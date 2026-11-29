@@ -2,9 +2,9 @@
 
 > **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
 
-> A typed decision layer over `modelfold::auto`. Self-hosted, in process.
+> A typed decision layer over `autofold`. Self-hosted, in process.
 
-`verdict` wraps `modelfold::auto::DualEngine` in a typed decision layer. You define an enum of answers with
+`verdict` wraps `autofold::DualEngine` in a typed decision layer. You define an enum of answers with
 `#[derive(Choice)]`, distil an `Engine<T>` from labelled text examples, and ask it to decide on new text.
 Everything runs in the process: no cloud call, no Ollama, no separate model-serving runtime.
 
@@ -99,8 +99,8 @@ but is **its own workspace root** (`exclude = ["verdict-companion"]`): it takes 
 keeping it out of this workspace lets `verdict` and `verdict-derive` build from their own dependencies alone.
 Build it with `cargo build` inside `verdict-companion/`.
 
-The crates depend on git dependencies hosted under `webfold-ai` (`modelfold` and its transitive graph:
-`guardfold`, `apeiron`, `wirefold`, `transcode`, ...). A build needs all of them to be readable by you; if any
+The crates depend on git dependencies hosted under `webfold-ai` (`autofold` and its graph:
+`guardfold`, `boostfold` (in-tree in autofold), `apeiron`, `wirefold`). A build needs all of them to be readable by you; if any
 is not public yet, the build fails at fetch time.
 
 ```sh
@@ -119,7 +119,7 @@ GitHub, and this graph pins bare revisions.
 
 ## See also
 
-- [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold) — the classifier this layer wraps.
+- [`webfold-ai/autofold`](https://github.com/webfold-ai/autofold) — the engine this layer wraps.
 - [`webfold-ai/talon`](https://github.com/webfold-ai/talon) — the signed authorization verdict that pairs with a
   decision.
 - [`VERDICT-QUICKSTART.md`](./VERDICT-QUICKSTART.md) — the short operational path.

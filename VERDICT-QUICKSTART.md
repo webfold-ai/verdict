@@ -1,8 +1,6 @@
 # Verdict quickstart — wire a typed decision into any project in under 5 minutes
 
-This is the recipe referenced by `conduit/VERDICT-SPEC.md` §4.3.3 ("a person new
-to the codebase MUST be able to add one new typed decision in under 30
-minutes"), tightened for the case where an AI agent is doing the wiring. Three
+This is the recipe for adding one typed decision in under 30 minutes, tightened for the case where an AI agent is doing the wiring. Three
 worked examples exist and are the reference implementation of this recipe, not
 just prose — two ran live, end-to-end, against real data; the third is
 written and compiles but was blocked from a live run by an unrelated,
@@ -34,8 +32,7 @@ pre-existing environment issue (disclosed, not hidden, in its own section):
 1. **State the decision as a question with 2–6 named outcomes.** Not "is this
    good" (unbounded) — "which of these N things is this" (a `Choice`). If the
    real call site needs a float score or a yes/no with a magnitude, that's
-   `modelfold::auto`'s `Score`/`Noul` primitives directly (see
-   `conduit/VERDICT-SPEC.md` §4.2) — `verdict`'s derive macro today only
+   `autofold`'s `Score`/`Noul` primitives directly — `verdict`'s derive macro today only
    covers `Choice`.
 
 2. **Write the `#[derive(Choice)]` enum.**
@@ -82,17 +79,16 @@ pre-existing environment issue (disclosed, not hidden, in its own section):
 6. **`Verdict::Escalate` (and usually `Review`) MUST fall through to whatever
    the call site already did before verdict existed.** Verdict is additive —
    it never becomes the only path to an outcome, and it never gates a
-   deterministic/security-critical decision (`conduit/VERDICT-SPEC.md` §4.5's
+   deterministic/security-critical decision (the
    augment-never-gate rule). If the call site has no safe fallback today,
    that is a sign verdict is the wrong tool there, not a reason to force it.
 
-## What this buys you (vs. TypeSafe.ai / Jev's `s1-rs`)
+## What this buys you
 
-Same four-line shape (`ask a typed question → get a verdict → branch`), same
-compiler-enforced exhaustiveness — but in-process, sub-millisecond once
+A four-line shape (`ask a typed question → get a verdict → branch`) with
+compiler-enforced exhaustiveness, in-process, sub-millisecond once
 distilled, zero network call, zero per-decision cost, and no data leaves the
-machine. The gap this recipe closes is ergonomics, not capability — see
-`conduit/VERDICT-SPEC.md` Part 1 for the full comparison.
+machine.
 
 ## Handing this to an AI agent
 
@@ -112,7 +108,7 @@ sourcing for review before committing to the wiring, which is where a rushed
 ## Known limits (disclosed, not hidden)
 
 - `Choice` only — no derive front end yet for `Score`/`Noul` primitives that
-  `modelfold::auto::AutoUnit::decide_state` already supports.
+  `autofold::AutoUnit::decide_score` and `decide_noul` already support.
 - No `Policy::act(x).review(y)` float-threshold API — `ConsensusVerdict` is a
   fixed three-way discrete verdict by design (see `verdict/src/lib.rs`'s own
   module doc for why a float threshold over it would be decoration).
@@ -121,26 +117,3 @@ sourcing for review before committing to the wiring, which is where a rushed
   distill and decide, but the confidence gate has less to calibrate against
   — this shows up as a higher `Review`/`Escalate` rate, not a silent wrong
   answer, because the engine fails closed by design.
-- `webfold/src/fetch.rs`'s `NativeFetcher` floors every request timeout at
-  30s regardless of what `FetchOptions.timeout_ms` actually asks for
-  (`options.timeout_ms.max(30_000)`, line ~255). Not a `verdict` bug, but if
-  you wire verdict around a webfold fetch and your own outer timeout is
-  <=30s, you will race webfold's floor and see a false hang — give it more
-  time, not a workaround.
-- **`vocalize-rs` could not be built at all in this session's sandbox**,
-  with or without the new `verdict` feature — confirmed by running a plain
-  default-feature `cargo check` with none of this session's changes active,
-  which failed identically. Two separate, pre-existing, unrelated causes,
-  both confirmed by direct evidence, neither caused by the `verdict`
-  integration: (1) offline builds fail with `no matching package named
-  cudarc found` — `cudarc` (an existing optional GPU dependency, pinned in
-  the committed `Cargo.lock` with a real checksum) has no local crates.io
-  index cache entry in this sandbox; (2) online builds fail resolving
-  the security crate's git dependency on `https://github.com/webfold-ai/modelfold` — that
-  repository does not exist (name collision with this repo's own local
-  unrelated) — pulled in transitively through the older crates, even though those are optional and outside the new
-  `verdict` feature entirely. `vocalize-rs/src/voice_intent.rs` and
-  `vocalize-rs/examples/voice_intent_demo.rs` are written to the same
-  pattern already proven live in the webfold and orca examples, but treat
-  them as unverified until someone with a working `vocalize-rs` build
-  environment actually compiles and runs them.
