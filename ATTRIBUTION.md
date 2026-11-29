@@ -30,9 +30,9 @@ pins an older one.
 | apeiron | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/apeiron @ b101b156 |
 | apeiron | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/apeiron @ e8dab3e1 |
 | arrayvec | 0.7.9 | MIT OR Apache-2.0 | crates.io |
-| autofold | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/autofold @ f651f9da |
+| autofold | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/autofold @ 9fe9e7e9 |
 | blake3 | 1.8.8 | CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception | crates.io |
-| boostfold | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/autofold @ f651f9da |
+| boostfold | 0.1.0 | Apache-2.0 | git https://github.com/webfold-ai/autofold @ 9fe9e7e9 |
 | cc | 1.12.0 | MIT OR Apache-2.0 | crates.io |
 | cfg-if | 1.0.5 | MIT OR Apache-2.0 | crates.io |
 | constant_time_eq | 0.6.2 | CC0-1.0 OR MIT-0 OR Apache-2.0 | crates.io |

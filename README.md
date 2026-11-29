@@ -63,8 +63,7 @@ fn main() -> Result<(), verdict::Error> {
 }
 ```
 
-This mirrors `engine_distills_and_decides_end_to_end` in `verdict/src/lib.rs`, and the signatures are checked
-against that file by the crate's tests.
+This mirrors `engine_distills_and_decides_end_to_end` in `verdict/src/lib.rs` and uses the same calls.
 
 ## What the distil does, exactly
 
@@ -96,8 +95,7 @@ cargo test --workspace
 The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io).
 
 The crates depend on git dependencies hosted under `webfold-ai` (`autofold` and its graph:
-`guardfold`, `boostfold` (in-tree in autofold), `apeiron`, `wirefold`). A build needs all of them to be readable by you; if any
-is not public yet, the build fails at fetch time.
+`guardfold`, `boostfold` (in-tree in autofold), `apeiron`, `wirefold`), all public repositories.
 
 ```sh
 CARGO_NET_GIT_FETCH_WITH_CLI=true cargo test --workspace
