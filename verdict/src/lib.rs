@@ -9,7 +9,7 @@
 //! threshold API here, because thresholding a discrete verdict against an
 //! arbitrary float would be decoration, not function. A float-confidence
 //! `Policy` becomes meaningful once a second backend wraps
-//! `modelfold::auto::AutoUnit::decide`'s `proba` field — see TIM-SPEC.md.
+//! `modelfold::auto::AutoUnit::decide`'s `proba` field.
 
 // `verdict_derive`'s generated code refers to `::verdict::Choice` (an absolute path,
 // so it resolves the same way whether the macro is used from this crate's

@@ -237,7 +237,7 @@ pub struct ContextBundle {
 /// `conduit::agent_loop_dispatch::ConduitDispatch` already use
 /// (`Option<Result<String, String>>`): catalog miss = unsupported, not a
 /// fourth invented state. Any new dispatch path in this plan MUST map onto
-/// this shape rather than adding a parallel one (T0 finding, see OWNERSHIP.md).
+/// this shape rather than adding a parallel one.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub enum EffectStatus {
     /// `None` -- no such tool in the catalog. Not an error; the caller falls

@@ -3,6 +3,7 @@ name = "verdict-companion"
 version = "0.1.0"
 edition = "2021"
 license = "Apache-2.0"
+publish = false
 description = "T0 contracts (Observation/CandidateAction/ContextBundle/ActionReceipt/Capability/EvaluationRow) for the Verdict companion plan -- see .agent-work/verdict-handover-2026-09-21/{README,TASKS}.md."
 
 # Its own workspace root: this crate takes agent-loop and telos-policy as git pins on

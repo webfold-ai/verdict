@@ -36,8 +36,8 @@ fn training_examples() -> Vec<Example<AgentSignal>> {
         ),
         // real, agent.lastAssistantMessage, state=working
         Example::new(
-            "Exit code 2 \"/home/ctown/projects/fleet-daemon\": No such file or directory \
-             (os error 2) \"/home/ctown/projects/fleet-health\": No such file or directory \
+            "Exit code 2 \"/home/user/projects/service-a\": No such file or directory \
+             (os error 2) \"/home/user/projects/service-b\": No such file or directory \
              (os error 2)",
             AgentSignal::NeedsAttention,
         ),

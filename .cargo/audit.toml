@@ -1,4 +1,4 @@
-# cargo-audit configuration for ptyktos-coding-agent.
+# cargo-audit configuration for verdict.
 #
 # Path matters: cargo-audit reads `.cargo/audit.toml`, not a root-level
 # `audit.toml`. A file at the repo root is silently ignored.
@@ -22,9 +22,7 @@ ignore = [
 # Database source: the official RustSec advisory database.
 # The `git-fetch-with-cli = true` setting in ~/.cargo/config.toml means cargo-audit
 # uses the git CLI to fetch this repo, which authenticates over HTTPS to
-# GitHub. Without it, libgit2 fails to authenticate to gitlab.tas.twn.network
-# (the private mirror we use for some substrate crates) and the audit step
-# fails with "authentication required" instead of producing a result.
+# GitHub. Without it, libgit2 can fail to authenticate when fetching git dependencies
 database.source = "https://github.com/rustsec/advisory-db.git"
 database.fetch_delay = "time::duration::hours=12"
 
