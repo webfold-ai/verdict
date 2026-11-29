@@ -1,6 +1,6 @@
 # Security policy
 
-`verdict` is a typed decision layer over `modelfold::auto`. It defines an enum
+`verdict` is a typed decision layer over `autofold`. It defines an enum
 of answers with `#[derive(Choice)]`, distills an `Engine<T>` from labelled text
 examples, and decides in-process — no cloud call, no separate model server.
 
@@ -10,7 +10,7 @@ The decision path is local and offline, so the threats are about the inputs and
 the artifacts rather than the transport:
 
 1. **Adversarial input aimed at the decision.** `verdict` inherits its
-   admission behaviour from `modelfold::auto`'s split-conformal guard, whose
+   admission behaviour from `autofold`'s split-conformal guard, whose
    semantics are documented in `guardfold`
    (https://github.com/webfold-ai/guardfold). Do not disable the guard to make
    an example pass; the guard is the reason a decision is safe to act on.

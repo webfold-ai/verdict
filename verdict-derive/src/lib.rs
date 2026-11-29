@@ -14,7 +14,7 @@
 //!
 //! Only fieldless enum variants are supported — same constraint the pattern
 //! this mirrors (a typed N-way choice) imposes, and the constraint
-//! `modelfold::auto`'s class-index model already assumes (a variant IS a
+//! `autofold`'s class-index model already assumes (a variant IS a
 //! class index, nothing else to carry).
 
 use proc_macro::TokenStream;

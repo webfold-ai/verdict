@@ -1,15 +1,15 @@
-//! verdict — typed decision layer over `modelfold::auto`. Self-hosted, in-process,
+//! verdict — typed decision layer over `autofold`. Self-hosted, in-process,
 //! no cloud call, no Ollama, no separate model-serving runtime.
 //!
 //! Mirrors the shape of `s1-rs`/`typesafe-rs` (`Choice`, a typed N-way
 //! decision, gated to `Act`/`Review`/`Escalate`) but wires the decision
-//! through `modelfold::auto::dual::{DualEngine, ConsensusVerdict}` instead of
+//! through `autofold::dual::{DualEngine, ConsensusVerdict}` instead of
 //! a hosted API call. `ConsensusVerdict` is a fixed three-way verdict, not a
 //! float score — there is deliberately no `Policy::act(0.85).review(0.6)`
 //! threshold API here, because thresholding a discrete verdict against an
 //! arbitrary float would be decoration, not function. A float-confidence
 //! `Policy` becomes meaningful once a second backend wraps
-//! `modelfold::auto::AutoUnit::decide`'s `proba` field.
+//! `autofold::AutoUnit::decide`'s `proba` field.
 
 // `verdict_derive`'s generated code refers to `::verdict::Choice` (an absolute path,
 // so it resolves the same way whether the macro is used from this crate's
@@ -17,7 +17,7 @@
 // path resolve from inside `verdict` itself.
 extern crate self as verdict;
 
-use modelfold::auto::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
+use autofold::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
 
 pub use verdict_derive::Choice;
 
@@ -88,7 +88,7 @@ impl<T> Example<T> {
 
 #[derive(Debug)]
 pub enum Error {
-    /// `modelfold::auto::dual::DualEngine::distill` refused — not enough
+    /// `autofold::dual::DualEngine::distill` refused — not enough
     /// examples, not enough distinct answers, or the projection is too
     /// noisy. The message is `DualEngine`'s own, unmodified.
     Distill(String),
@@ -116,10 +116,8 @@ impl<T: Choice> Engine<T> {
     ///
     /// Needs at least 4 examples. `DualEngine::distill` does NOT enforce this
     /// floor itself — it panics (divide-by-zero) on smaller input rather
-    /// than returning an error; the same convention `syndesi`'s own
-    /// `token_fold::distill_engine` already follows (its own
-    /// `witnesses.len() < 4` check, ahead of any `DualEngine::distill` call)
-    /// is repeated here, not assumed to live downstream.
+    /// than returning an error — so the check is made here, before any
+    /// `DualEngine::distill` call.
     pub fn distill(examples: &[Example<T>]) -> Result<Self, Error> {
         if examples.len() < 4 {
             return Err(Error::Distill(format!(
@@ -135,8 +133,8 @@ impl<T: Choice> Engine<T> {
                 class: e.answer.class_index(),
             })
             .collect();
-        // Same DistillConfig shape syndesi's token_fold.rs uses for its own
-        // live short-circuit engines — holdout_frac=0.0 because the
+        // A small, fixed DistillConfig for short-circuit engines:
+        // holdout_frac=0.0 because the
         // conformal guard (inside DualEngine) is the real coverage
         // guarantee; a train/holdout split is a separate generalization
         // check that fails closed on small example sets even when the model
