@@ -3,6 +3,7 @@ name = "verdict-derive"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
+publish = false
 description = "#[derive(Choice)] for verdict — generates the Choice trait impl from #[verdict(...)] attributes."
 
 [lib]

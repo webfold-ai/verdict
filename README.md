@@ -1,5 +1,7 @@
 # `verdict`
 
+> **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
+
 > A typed decision layer over `modelfold::auto`. Self-hosted, in process.
 
 `verdict` wraps `modelfold::auto::DualEngine` in a typed decision layer. You define an enum of answers with
@@ -80,7 +82,7 @@ against that file by the crate's tests.
 
 - It does not call a model, and it does not serve one. It is a classifier over text, in process.
 - It does not persist an engine. If you need the engine to survive a restart, distil it again.
-- It does not report accuracy. If you need that number, measure it in `agent-evals`.
+- It does not report accuracy; no accuracy figure is claimed anywhere in this repository.
 
 ## Build and test
 
@@ -91,17 +93,17 @@ cargo build --release
 cargo test --workspace
 ```
 
-The workspace holds the two published crates, `verdict` and `verdict-derive`. `verdict-companion` is in the tree
+The workspace holds the two crates `verdict` and `verdict-derive` (neither is published to crates.io). `verdict-companion` is in the tree
 but is **its own workspace root** (`exclude = ["verdict-companion"]`): it takes `agent-loop` (vendored inside
 `webfold-ai/telos`) and `telos-policy` as git pins on that repository, so it resolves only with access to it, and
 keeping it out of this workspace lets `verdict` and `verdict-derive` build from their own dependencies alone.
 Build it with `cargo build` inside `verdict-companion/`.
 
-The crates depend on private repositories (`webfold-ai/modelfold` and its transitive graph), so a build needs
-read access to them:
+The crates depend on git dependencies hosted under `webfold-ai` (`modelfold` and its transitive graph:
+`guardfold`, `apeiron`, `wirefold`, `transcode`, ...). A build needs all of them to be readable by you; if any
+is not public yet, the build fails at fetch time.
 
 ```sh
-git config --global url."https://x-access-token:$TOKEN@github.com/".insteadOf "https://github.com/"
 CARGO_NET_GIT_FETCH_WITH_CLI=true cargo test --workspace
 ```
 
@@ -110,39 +112,10 @@ GitHub, and this graph pins bare revisions.
 
 ## State
 
-- `verdict` and `verdict-derive` build, test and lint clean; the CI workflow runs `cargo fmt --check`,
+- The CI workflow runs `cargo fmt --check`,
   `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`.
 - There is **no published accuracy measurement** for this crate. The README states none, because none has been
-  taken on held-out data with a named baseline; the evals in `webfold-ai/agent-evals` are where such a number
-  belongs.
-
-## Part of the stack
-
-This repository is one part of the Webfold AI stack. The parts you need are **not** here:
-
-| what | where |
-|---|---|
-| **the evals** — one binary, closed-form scoring, no model calls in the judging path | [`webfold-ai/agent-evals`](https://github.com/webfold-ai/agent-evals) |
-| **the gates** — the caretakers that refuse work (policy, provenance, scope) | [`webfold-ai/caretaker`](https://github.com/webfold-ai/caretaker) |
-| **the store** — the substrate; new storage code belongs here | [`webfold-ai/iotadb`](https://github.com/webfold-ai/iotadb) |
-| **the training** — the distributed fleet and the Gram/RidgeFold shards | [`webfold-ai/webtrainer`](https://github.com/webfold-ai/webtrainer) |
-| **the models** — the model crates and the checkpoint format | [`webfold-ai/modelfold`](https://github.com/webfold-ai/modelfold), [`webfold-ai/seed-format`](https://github.com/webfold-ai/seed-format) |
-| **the serving** — the engine, the gateway and the admission guard | [`webfold-ai/peregrine-ng`](https://github.com/webfold-ai/peregrine-ng), [`webfold-ai/ai-gateway`](https://github.com/webfold-ai/ai-gateway), [`webfold-ai/guardfold`](https://github.com/webfold-ai/guardfold) |
-| **the statistics** — the monoid, the Gram, the significance tests | [`webfold-ai/statfold`](https://github.com/webfold-ai/statfold) |
-| **the product** — the extraction engine | [`webfold-ai/webfold`](https://github.com/webfold-ai/webfold) |
-| **the HTTP substrate** — the small crates the API is composed of | [`Ptyktos/servelet`](https://github.com/Ptyktos/servelet) |
-
-**The evals are the gate.** A change is measured by `agent-evals` (or by the benchmark harness in this
-repository), never by a private script:
-
-```sh
-git clone https://github.com/webfold-ai/agent-evals && cd agent-evals
-cargo build --release
-./target/release/agent_evals list                    # every benchmark it knows
-./target/release/agent_evals run <bench> --dataset=<file>.jsonl
-```
-
-If a benchmark you need does not exist there, add it there — not in a scratch directory next to the code.
+  taken on held-out data with a named baseline, so none is claimed.
 
 ## See also
 
@@ -153,8 +126,7 @@ If a benchmark you need does not exist there, add it there — not in a scratch 
 
 ## License, security, contributing
 
-[Apache-2.0](./LICENSE) · [`SECURITY.md`](./SECURITY.md)
+[Apache-2.0](./LICENSE) · [`NOTICE`](./NOTICE) · [`ATTRIBUTION.md`](./ATTRIBUTION.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
-## Part of
+*Not legal advice. Lifted-code and licence findings need counsel review.*
 
-**Webfold AI** — an Australian AI lab based in Tasmania, Australia. <https://webfold.ai>

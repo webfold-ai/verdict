@@ -1,9 +1,7 @@
 //! T0 of the "Verdict companion" plan: shared versioned contracts
 //! (`Observation`, `CandidateAction`, `ContextBundle`, `ActionReceipt`,
-//! `Capability`, `EvaluationRow`) that T1-T7 build against. See
-//! `.agent-work/verdict-handover-2026-09-21/{README,TASKS}.md` for the plan
-//! this implements, and `OWNERSHIP.md` in this crate for the exact disjoint
-//! file paths each task owns.
+//! `Capability`, `EvaluationRow`) that T1-T7 build against.
+//! Internal planning documents are not part of this repository.
 //!
 //! # Read this before touching "Verdict" anywhere in this dependency graph
 //!
