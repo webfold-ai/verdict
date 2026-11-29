@@ -1,8 +1,5 @@
 [workspace]
 members = ["verdict", "verdict-derive"]
-# verdict-companion needs private telos pins: it is its own workspace root so `cargo build` here
-# resolves only public dependencies.
-exclude = ["verdict-companion"]
 resolver = "2"
 
 [workspace.package]

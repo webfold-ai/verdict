@@ -65,9 +65,9 @@ fn training_examples() -> Vec<Example<AgentSignal>> {
         ),
         // real, agent.lastAssistantMessage, state=done
         Example::new(
-            "HANDOVER: lexigraph - semantic layer behind conduit. Where this came from: \
-             Clay wants lexigraph repositioned as a thin semantic linking layer - NOT its \
-             own storage-owning product - sitting behind conduit's real MCP federation.",
+            "HANDOVER: indexer - a thin linking layer behind the gateway. Where this came from: \
+             the owner wants the indexer repositioned as a thin linking layer - NOT its \
+             own storage-owning product - sitting behind the real federation.",
             AgentSignal::OnTrack,
         ),
     ]
