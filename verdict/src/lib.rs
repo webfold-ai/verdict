@@ -21,6 +21,8 @@ use autofold::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
 
 pub use verdict_derive::Choice;
 
+pub mod offered;
+
 /// A typed N-way choice. Implemented via `#[derive(Choice)]` — see the crate
 /// docs on `verdict_derive::Choice` for the attribute shape.
 pub trait Choice: Sized {
@@ -174,6 +176,17 @@ impl<T: Choice> Engine<T> {
             ConsensusVerdict::Deopt => Verdict::Escalate,
         }
     }
+
+    /// Choose only among the candidates offered in one bounded observation. Review remains
+    /// review; unavailable choices and out-of-domain inputs fall back, never silently remap.
+    /// Train using `Offered::example` so inference sees the same candidate-aware encoding.
+    #[must_use]
+    pub fn decide_offered<'a>(
+        &self,
+        offered: &'a offered::Offered<'_, T>,
+    ) -> offered::Decision<'a, T> {
+        offered.bind(self.decide(offered.model_input()))
+    }
 }
 
 #[cfg(test)]
@@ -258,6 +271,68 @@ mod tests {
         assert!(
             matches!(verdict, Verdict::Act(Department::Technical)),
             "expected Act(Technical), got {verdict:?}"
+        );
+    }
+
+    #[test]
+    fn offered_engine_uses_real_consensus_and_rejects_changed_candidate_binding() {
+        use crate::offered::{Candidate, Decision, Observation, Offered, Payload};
+        let candidates = [
+            Candidate {
+                choice: Department::Billing,
+                id: "route:billing",
+                label: "Billing",
+                payload: Payload::None,
+            },
+            Candidate {
+                choice: Department::Technical,
+                id: "route:technical",
+                label: "Technical",
+                payload: Payload::None,
+            },
+        ];
+        let observation = Observation {
+            scope: [1; 32],
+            authority: [2; 32],
+            catalogue: [3; 32],
+            revision: 1,
+        };
+        // Existing fixture examples exercise real distillation. They are not a browser/tool
+        // training corpus or held-out accuracy evidence for this new interface.
+        let examples: Vec<_> = training_examples()
+            .into_iter()
+            .map(|example| {
+                let offered = Offered::new(observation, &example.state, &candidates).unwrap();
+                let id = if example.answer.class_index() == 0 {
+                    "route:billing"
+                } else {
+                    "route:technical"
+                };
+                offered.example(id).unwrap()
+            })
+            .collect();
+        let engine = Engine::<Department>::distill(&examples).expect("real Autofold distillation");
+        let offered = Offered::new(
+            observation,
+            "my invoice is wrong, please refund me",
+            &candidates,
+        )
+        .unwrap();
+        let Decision::Act(plan) = engine.decide_offered(&offered) else {
+            panic!("known fixture must Act")
+        };
+        assert_eq!(plan.confirm(&offered).unwrap().id, "route:billing");
+        let mut changed_observation = observation;
+        changed_observation.scope[0] ^= 1;
+        let other_tenant = Offered::new(
+            changed_observation,
+            "my invoice is wrong, please refund me",
+            &candidates,
+        )
+        .unwrap();
+        assert_eq!(
+            plan.confirm(&other_tenant).unwrap_err(),
+            offered::Error::StaleObservation
         );
     }
 
