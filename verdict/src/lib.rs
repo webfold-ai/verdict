@@ -276,7 +276,7 @@ mod tests {
 
     #[test]
     fn offered_engine_uses_real_consensus_and_rejects_changed_candidate_binding() {
-        use crate::offered::{Candidate, Decision, Observation, Offered, Payload};
+        use crate::offered::{Candidate, Decision, ObservationBinding, Offered, Payload};
         let candidates = [
             Candidate {
                 choice: Department::Billing,
@@ -291,7 +291,7 @@ mod tests {
                 payload: Payload::None,
             },
         ];
-        let observation = Observation {
+        let observation = ObservationBinding {
             scope: [1; 32],
             authority: [2; 32],
             catalogue: [3; 32],

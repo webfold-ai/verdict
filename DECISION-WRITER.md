@@ -70,6 +70,16 @@ Read-only source mapping at inspection:
   target validation and current permissions. NLWeb selection/ranking needs a concrete current
   endpoint/index adapter; this slice does not claim a deployed `/ask` service.
 
+Telos default `d9fe41315791e7ab036cec07adb05a51f8931783` already contains `telos-verdict`,
+including `contracts::{Observation,CandidateAction,ContextBundle,ActionReceipt,Capability,EvaluationRow}`,
+`risk_gate` and `loop_advisory`. Those are the canonical operational/receipt records; do not add
+another companion or store. The lightweight `offered::ObservationBinding` in this crate is only
+an opaque comparison key projected by that caller, not a competing serialised observation.
+The adapter must bind the real tenant/session, authoritative permission epoch, catalogue/schema
+identity and observation generation. The existing loop advisory is a shadow route classifier;
+it is not evidence of pre-argument tool selection. `telos-verdict` root/member/lock integration
+remains with item73, and this change does not alter it.
+
 These consumer integrations remain unwired. No policy was distilled, installed or enabled,
 no model/provider was switched, and no production/browser session was driven by this source.
 Keep the existing selector as the bounded fallback until each head qualifies. Review/Escalate
@@ -116,8 +126,33 @@ cargo test --release --locked --offline --workspace
 cargo clippy --release --locked --offline --workspace --all-targets -- -D warnings
 ```
 
-These gates have not run at this checkpoint. Formatting/whitespace checks do not establish
-compilation, trained policy quality, runtime integration or production readiness.
+The exact release/offline house gates above have not run. Hosted CI on source `412c0bd`
+using Rust1.100.1 passed11 library tests (five new boundary cases, one real existing-engine
+fixture plus five earlier tests),0failed/ignored, and workspace check/fmt/Clippy. That is real
+source/fixture evidence, not held-out browser/MCP/NLWeb policy quality, a pinned house release,
+runtime integration or production readiness. Subsequent source revisions require their own
+checks; these historical results stay bound to their original head.
+
+### Maintained house recipe
+
+`flake.nix` uses the public caretaker/Crane library at
+`b8cda7e4590c8aa6576d834c6363a6266ae5b9d8`, the existing house Rust1.99 compiler and the
+workspace's actual Cargo version. All five locked Git SourceIDs are mapped, including both
+Apeiron revisions; the25 registry entries remain pinned by Cargo.lock. There is no dependency,
+licence exception or advisory-ignore change. All six standard check gates stay enabled.
+
+The committed flake lock is inherited byte-for-byte from Webfold's existing public-pipeline
+lock at `a1706b1cbf9c7c7f8098df108a0f4089c44f0626`; its root input name/revision match this
+recipe. Its NAR hashes are inherited lock evidence, not newly fetched/recomputed checks.
+No local Nix evaluation, source acquisition, vendoring or build has run for this recipe.
+The preflight found no existing realised Verdict closure, so a fresh managed input/closure
+preparation and whole-job admission stage is required; compiler presence alone is insufficient.
+
+Once that stage is actually admitted, use `nix build --no-update-lock-file .#verdict-deps`
+and `nix flake check --no-update-lock-file`. The library's default package is its test gate,
+not a claimed installed runtime/binary. Existing hosted stable-CI results and future pinned
+Crane results must be recorded separately. No secret copying, alternate store trust or daemon
+configuration is authorised by the recipe.
 
 ## External reference and limits
 

@@ -111,7 +111,7 @@ const SLOTS: [(&str, &str); MAX_CANDIDATES] = [
 /// Opaque identities supplied by the authoritative caller, not by a model or web page.
 /// Digests are identities only: this module neither authenticates them nor grants authority.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Observation {
+pub struct ObservationBinding {
     pub scope: [u8; 32],
     pub authority: [u8; 32],
     pub catalogue: [u8; 32],
@@ -185,14 +185,14 @@ fn valid_id(id: &str) -> bool {
 /// One immutable offered set. All candidate data is encoded with byte-length framing, including
 /// the operation class and payload contract. Changing order/content changes the model input.
 pub struct Offered<'a, T> {
-    observation: Observation,
+    observation: ObservationBinding,
     candidates: &'a [Candidate<'a, T>],
     model_input: String,
 }
 
 impl<'a, T: Choice> Offered<'a, T> {
     pub fn new(
-        observation: Observation,
+        observation: ObservationBinding,
         state: &str,
         candidates: &'a [Candidate<'a, T>],
     ) -> Result<Self, Error> {
@@ -264,7 +264,7 @@ impl<'a, T: Choice> Offered<'a, T> {
     pub fn model_input(&self) -> &str {
         &self.model_input
     }
-    pub fn observation(&self) -> Observation {
+    pub fn observation(&self) -> ObservationBinding {
         self.observation
     }
 
@@ -329,7 +329,7 @@ impl<T: Choice> Plan<'_, T> {
         self.candidate_id
     }
 
-    pub fn observation(&self) -> Observation {
+    pub fn observation(&self) -> ObservationBinding {
         self.offered.observation
     }
 
@@ -361,8 +361,8 @@ mod tests {
         #[verdict("Task complete")]
         Done,
     }
-    fn observation() -> Observation {
-        Observation {
+    fn observation() -> ObservationBinding {
+        ObservationBinding {
             scope: [1; 32],
             authority: [2; 32],
             catalogue: [3; 32],
