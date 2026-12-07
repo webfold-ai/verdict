@@ -135,18 +135,21 @@ checks; these historical results stay bound to their original head.
 
 ### Maintained house recipe
 
-`flake.nix` uses the public caretaker/Crane library at
+`flake.nix` uses the public caretaker/Crane library in [`webfold-ai/caretaker`](https://github.com/webfold-ai/caretaker) at
 `b8cda7e4590c8aa6576d834c6363a6266ae5b9d8`, the existing house Rust1.99 compiler and the
 workspace's actual Cargo version. All five locked Git SourceIDs are mapped, including both
 Apeiron revisions; the25 registry entries remain pinned by Cargo.lock. There is no dependency,
 licence exception or advisory-ignore change. All six standard check gates stay enabled.
 
-The committed flake lock is inherited byte-for-byte from Webfold's existing public-pipeline
-lock at `a1706b1cbf9c7c7f8098df108a0f4089c44f0626`; its root input name/revision match this
-recipe. Its NAR hashes are inherited lock evidence, not newly fetched/recomputed checks.
-No local Nix evaluation, source acquisition, vendoring or build has run for this recipe.
-The preflight found no existing realised Verdict closure, so a fresh managed input/closure
-preparation and whole-job admission stage is required; compiler presence alone is insufficient.
+The flake lock takes its NAR hashes from Webfold's existing public-pipeline lock at
+`a1706b1cbf9c7c7f8098df108a0f4089c44f0626`; its root input name/revision match this recipe.
+On 2026-12-08 the `tas-nix` input moved to the canonical repository name, `webfold-ai/caretaker`, at the same
+revision, and the lock was regenerated with nix 2.35.6 on the build box: nix fetched that input again and kept its
+NAR hash, and only the two `url` lines of the `tas-nix` node changed. The other four nodes were not fetched again;
+their NAR hashes are inherited lock evidence, not newly recomputed checks. No Nix evaluation of the pipeline,
+source acquisition, vendoring or build has run for this recipe. The preflight found no existing realised Verdict
+closure, so a fresh managed input/closure preparation and whole-job admission stage is required; compiler presence
+alone is insufficient.
 
 Once that stage is actually admitted, use `nix build --no-update-lock-file .#verdict-deps`
 and `nix flake check --no-update-lock-file`. The library's default package is its test gate,
