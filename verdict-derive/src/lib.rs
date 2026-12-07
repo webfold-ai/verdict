@@ -12,8 +12,8 @@
 //! }
 //! ```
 //!
-//! Only fieldless enum variants are supported — same constraint the pattern
-//! this mirrors (a typed N-way choice) imposes, and the constraint
+//! Only fieldless enum variants are supported — same constraint `s1-rs`, the
+//! pattern this mirrors (a typed N-way choice), imposes, and the constraint
 //! `autofold`'s class-index model already assumes (a variant IS a
 //! class index, nothing else to carry).
 

@@ -1,11 +1,13 @@
 //! verdict — typed decision layer over `autofold`. Self-hosted, in-process,
 //! no cloud call, no Ollama, no separate model-serving runtime.
 //!
-//! Mirrors the shape of `s1-rs`/`typesafe-rs` (`Choice`, a typed N-way
-//! decision, gated to `Act`/`Review`/`Escalate`) but wires the decision
-//! through `autofold::dual::{DualEngine, ConsensusVerdict}` instead of
-//! a hosted API call. `ConsensusVerdict` is a fixed three-way verdict, not a
-//! float score — there is deliberately no `Policy::act(0.85).review(0.6)`
+//! Mirrors the shape of `s1-rs` (`Choice`, a typed N-way decision, gated to
+//! `Act`/`Review`/`Escalate`) but wires the decision through
+//! `autofold::dual::{DualEngine, ConsensusVerdict}` instead of a hosted API
+//! call. `s1-rs` is not a dependency and no source file from it is included
+//! (see `ATTRIBUTION.md` in the repository root). `ConsensusVerdict` is a
+//! fixed three-way verdict, not a float score — there is deliberately no
+//! `Policy::act(0.85).review(0.6)`
 //! threshold API here, because thresholding a discrete verdict against an
 //! arbitrary float would be decoration, not function. A float-confidence
 //! `Policy` becomes meaningful once a second backend wraps

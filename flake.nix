@@ -1,7 +1,7 @@
 {
   description = "Verdict library checks through the pinned public caretaker/Crane pipeline";
 
-  inputs.tas-nix.url = "git+https://github.com/Ptyktos/caretaker?dir=nix&rev=b8cda7e4590c8aa6576d834c6363a6266ae5b9d8&shallow=1";
+  inputs.tas-nix.url = "git+https://github.com/webfold-ai/caretaker?dir=nix&rev=b8cda7e4590c8aa6576d834c6363a6266ae5b9d8&shallow=1";
 
   outputs = { self, tas-nix }:
     let
