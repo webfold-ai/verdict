@@ -6,10 +6,12 @@ just prose — two ran live, end-to-end, against real data; the third is
 written and compiles but was blocked from a live run by an unrelated,
 pre-existing environment issue (disclosed, not hidden, in its own section):
 
-- `verdict/examples/orca_triage.rs` — **ran live.** Classifies real,
-  live `orca worktree ps` agent status text as `NeedsAttention` vs
-  `OnTrack`. 8/8 real messages classified correctly on inspection, including
-  one flagged `Review` (genuinely ambiguous) rather than forced.
+- `verdict/examples/orca_triage.rs` — **runs live.** Classifies the agent status
+  text of a live `orca worktree ps --json` on the local machine as
+  `NeedsAttention` vs `OnTrack`. Text read from `orca worktree ps` stays on
+  that machine; the training lines committed in the file are written for the
+  example, not captured. The example was first run on 2026-09-21 against live
+  text, which is not in the repository.
 - `webfold/examples/verdict_escalation.rs` — **ran live**, twice, against
   real URLs (`example.com`, a live Wikipedia article). Does a real HTTP
   fetch, computes a real content-ratio signal, decides `Accept`/`Escalate`

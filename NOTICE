@@ -6,4 +6,12 @@ Licensed under the Apache License, Version 2.0 (see LICENSE).
 Preview build: research code, not published to crates.io, no stability, compatibility
 or support guarantee, results not peer reviewed.
 
-Priors and dependency licences are listed in ATTRIBUTION.md.
+Attribution retained under the MIT License:
+
+  s1-rs (https://github.com/AbdelStark/s1-rs), Copyright (c) 2026 Abdel Bakhta.
+  The typed Choice shape and the Act/Review/Escalate verdict in verdict/src/lib.rs and
+  verdict-derive/src/lib.rs follow s1-rs; no source file from it is included. The MIT
+  notice is reproduced in THIRD-PARTY-LICENSES.md.
+
+Dependencies are fetched by Cargo under their own licences; see THIRD-PARTY-LICENSES.md.
+Where the code in this repository comes from is recorded in ATTRIBUTION.md.

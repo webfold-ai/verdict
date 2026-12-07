@@ -67,6 +67,9 @@ fn main() -> Result<(), verdict::Error> {
 
 This mirrors `engine_distills_and_decides_end_to_end` in `verdict/src/lib.rs` and uses the same calls.
 
+The triage example (the enum with its instruction and descriptions) is taken from the `s1-rs` README (MIT OR
+Apache-2.0); see [`ATTRIBUTION.md`](./ATTRIBUTION.md).
+
 ## What the distil does, exactly
 
 `Engine::distill` uses a fixed configuration; nothing is tunable from the outside:
@@ -108,8 +111,10 @@ GitHub, and this graph pins bare revisions.
 
 ## State
 
-- The CI workflow runs `cargo fmt --check`,
-  `cargo clippy --workspace --all-targets -- -D warnings` and `cargo test --workspace`.
+- The CI workflow runs `cargo check --workspace --all-targets`, `cargo test --workspace --lib`,
+  `cargo fmt --all -- --check` and `cargo clippy --workspace --all-targets -- -D warnings`. A second workflow runs
+  `cargo audit --deny warnings` and `cargo deny check` on pull requests that change a manifest or the lockfile, on
+  every push to `main` and once a day.
 - There is **no published accuracy measurement** for this crate. The README states none, because none has been
   taken on held-out data with a named baseline, so none is claimed.
 
@@ -122,5 +127,5 @@ GitHub, and this graph pins bare revisions.
 
 ## License, security, contributing
 
-[Apache-2.0](./LICENSE) · [`NOTICE`](./NOTICE) · [`ATTRIBUTION.md`](./ATTRIBUTION.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
+[Apache-2.0](./LICENSE) · [`NOTICE`](./NOTICE) · [`ATTRIBUTION.md`](./ATTRIBUTION.md) · [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 

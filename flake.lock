@@ -88,14 +88,14 @@
         "rev": "b8cda7e4590c8aa6576d834c6363a6266ae5b9d8",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/Ptyktos/caretaker"
+        "url": "https://github.com/webfold-ai/caretaker"
       },
       "original": {
         "dir": "nix",
         "rev": "b8cda7e4590c8aa6576d834c6363a6266ae5b9d8",
         "shallow": true,
         "type": "git",
-        "url": "https://github.com/Ptyktos/caretaker"
+        "url": "https://github.com/webfold-ai/caretaker"
       }
     }
   },

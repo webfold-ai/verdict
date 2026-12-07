@@ -1,16 +1,17 @@
-//! Live demo: verdict classifying real `orca worktree ps` agent status text.
+//! Live demo: verdict classifying `orca worktree ps` agent status text.
 //!
-//! Run `cargo run --example orca_triage` — shells out to a real, live
+//! Run `cargo run --example orca_triage` — shells out to a live
 //! `orca worktree ps --limit 20 --json` on this machine and classifies each
 //! agent message it finds. Or `cargo run --example orca_triage -- "<text>"`
 //! to classify one string directly, if `orca` isn't on PATH or you want to
 //! try your own text.
 //!
-//! Training examples below are REAL — captured live from this machine's own
-//! `orca worktree ps --json` on 2026-09-21, quoted verbatim (`agent.prompt`
-//! or `agent.lastAssistantMessage`). Only 6 were available at capture time
-//! (4 `NeedsAttention`, 2 `OnTrack`) — per `VERDICT-QUICKSTART.md` step 3,
-//! that thinness is disclosed here, not padded with invented text.
+//! Text read from `orca worktree ps` stays on the machine it came from and is
+//! never written to this repository. The six training lines below (4
+//! `NeedsAttention`, 2 `OnTrack`) were written for this example in the shape of
+//! agent status text; they are not quoted from any person, model or machine.
+//! A real wiring uses real lines collected as `VERDICT-QUICKSTART.md` step 3
+//! says; these only show the shape.
 
 use verdict::{Choice, Engine, Example, Verdict};
 
@@ -27,47 +28,40 @@ enum AgentSignal {
 
 fn training_examples() -> Vec<Example<AgentSignal>> {
     vec![
-        // real, agent.prompt (user -> agent), state=working
+        // written for this example
         Example::new(
-            "Dude you're a moron can you fucking resolve the bugs they were literally \
-             caused by you and are related to this session. Additionally leaving a \
-             A>C>A dependency loop in here is a critical fucking mistake",
+            "error[E0425]: cannot find value `config` in this scope. The build stops in \
+             src/main.rs and the tests do not compile",
             AgentSignal::NeedsAttention,
         ),
-        // real, agent.lastAssistantMessage, state=working
+        // written for this example
         Example::new(
-            "Exit code 2 \"/home/user/projects/service-a\": No such file or directory \
-             (os error 2) \"/home/user/projects/service-b\": No such file or directory \
-             (os error 2)",
+            "Blocked: the migration stopped on a duplicate key error in the orders table \
+             after the third fixture row; nothing was committed",
             AgentSignal::NeedsAttention,
         ),
-        // real, agent.lastAssistantMessage, state=done
+        // written for this example
         Example::new(
-            "Reverting the iotadb-fix check - that one's NOT a simple duplicate-cleanup: \
-             the canonical iotadb repo still has 22 real compile errors even with its \
-             uncommitted fix applied, so collapsing it now would just break things.",
+            "The patch applies, but the linter still rejects two unused variables in the \
+             same function and I have not found the cause",
             AgentSignal::NeedsAttention,
         ),
-        // real, agent.lastAssistantMessage, state=done
+        // written for this example
         Example::new(
-            "The sed edit changed the opening to r = r.post(...) but the closing is \
-             }) - the pattern for r = r.post(...) must END with });. The }) at \
-             489 needs a semicolon. Let me fix the closing:",
+            "Escalating: both branches pin the same crate to different revisions and I \
+             cannot tell which revision was tested",
             AgentSignal::NeedsAttention,
         ),
-        // real, agent.lastAssistantMessage, state=done
+        // written for this example
         Example::new(
-            "Wire's built and proven - 442/442 iotadb tests pass, including a full \
-             workflow lifecycle driven entirely through the new WF* RESP commands \
-             (no direct Service calls): WFSTART, WFSIGNAL, WFPOLLWFTASK, \
-             WFCOMPLETEWFTASK, WFPOLLACTIVITY, WFCOMPLETEACTIVITY",
+            "The change is complete: the README and the examples are updated, the public \
+             API is unchanged, and it is ready for review",
             AgentSignal::OnTrack,
         ),
-        // real, agent.lastAssistantMessage, state=done
+        // written for this example
         Example::new(
-            "HANDOVER: indexer - a thin linking layer behind the gateway. Where this came from: \
-             the owner wants the indexer repositioned as a thin linking layer - NOT its \
-             own storage-owning product - sitting behind the real federation.",
+            "Finished the rename; the build is clean and the full test suite passes on \
+             this machine. Nothing is left to do",
             AgentSignal::OnTrack,
         ),
     ]

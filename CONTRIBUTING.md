@@ -6,6 +6,12 @@ This is a preview, research-grade repository: no stability, compatibility or sup
   `cargo clippy --workspace --all-targets -- -D warnings`.
 - Do not add accuracy or performance numbers to docs without a reproducible receipt, a control and a same-data baseline.
 - Do not paste code from other projects without recording its source and licence in `ATTRIBUTION.md`.
+- When you add or change a dependency, regenerate the table in `THIRD-PARTY-LICENSES.md` (the commands are in that
+  file) and keep `deny.toml` to permissive licences: no copyleft and no non-OSI licence.
+- When you take text from another project, keep its notice in `NOTICE` and `THIRD-PARTY-LICENSES.md` as well.
+- Do not commit text captured from a live machine or output of a third-party model. A procedure that reads such
+  text keeps it on that machine (`verdict/examples/orca_triage.rs` is the pattern).
+- Keep home paths, internal addresses and internal host names out of the tree.
 - By submitting a contribution you agree it is licensed under Apache-2.0 (section 5 of the licence).
 - Security issues: see `SECURITY.md`, not a public issue.
 
