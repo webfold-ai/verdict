@@ -38,7 +38,9 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
-      - uses: taiki-e/install-cargo-audit-action@2a0bd1db7151464fb91064fd467b7504ffde6a8e # v2
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
+        with:
+          tool: cargo-audit
       - name: Run cargo audit (BLOCKING on vulnerabilities)
         run: cargo audit --deny warnings
 
@@ -48,8 +50,11 @@ jobs:
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: dtolnay/rust-toolchain@89b12181fb390509a0842a86cc55eeb8eb928c1d # stable
+      - uses: taiki-e/install-action@9f78f439ff4ba5688fff80825994fe9316579347 # v2
+        with:
+          tool: cargo-deny@0.22.3
       - name: Run cargo-deny (BLOCKING on policy violations)
-        uses: EmbarkStudios/cargo-deny-action@3f4a782664881cf5725d0ffd23969fcce89fd868 # v1
+        run: cargo deny --all-features check
 
   sbom:
     name: SBOM + Provenance
@@ -60,7 +65,7 @@ jobs:
       - name: Install cyclonedx-bom
         run: cargo install --locked cargo-cyclonedx
       - name: Generate CycloneDX SBOM
-        run: cargo cyclonedx --format json --output-filename verdict.sbom.json
+        run: cargo cyclonedx --format json --override-filename verdict.sbom
       - name: Upload SBOM artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
