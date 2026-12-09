@@ -70,7 +70,7 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: verdict-sbom
-          path: verdict.sbom.json
+          path: verdict/verdict.sbom.json
           retention-days: 90
 
   # caretakers-specific bridge — the cross-repo compliance signal that
@@ -95,7 +95,7 @@ jobs:
             echo "  \"repo\": \"webfold-ai/verdict\","
             echo "  \"audit\": \"${{ needs.audit.result }}\","
             echo "  \"deny\": \"${{ needs.deny.result }}\","
-            echo "  \"sbom_path\": \"verdict.sbom.json\""
+            echo "  \"sbom_path\": \"verdict/verdict.sbom.json\""
             echo "}"
           } > evidence/supply-chain.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
