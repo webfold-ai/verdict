@@ -129,3 +129,36 @@ GitHub, and this graph pins bare revisions.
 
 [Apache-2.0](./LICENSE) · [`NOTICE`](./NOTICE) · [`ATTRIBUTION.md`](./ATTRIBUTION.md) · [`THIRD-PARTY-LICENSES.md`](./THIRD-PARTY-LICENSES.md) · [`SECURITY.md`](./SECURITY.md) · [`CONTRIBUTING.md`](./CONTRIBUTING.md)
 
+
+## Source-bound multimodal evidence
+
+The `evidence` module constructs typed states for exact UTF-8 byte ranges,
+qualified extracted document text, bounded RGBA8 pixel observations, and
+scheduled temporal frame samples. These are physical or parser observations,
+not a vision model or proof of the source-to-raster decoding relationship.
+The authoritative caller supplies the original asset digest and qualified
+producer identity; the adapter independently hashes supplied pixels/text and
+binds explicit geometry/timestamps. Wirefold ContentId is the same canonical
+prefix of Apeiron's SHA-256, not an alternative hash or authorization.
+
+Use `Offered::new_evidence` with the task's required evidence type. Mismatched
+or unsupported evidence refuses before inference; use the existing bounded
+fallback. SemanticVision is intentionally unsupported until an actual
+qualified vision model/grounding adapter exists. A missing video sample,
+duplicate or reordered timestamp, unbounded raster, unqualified/coarse
+document geometry, or unsupported VLM/external text cannot become a decision
+state. Alpha-aware pixel and frame-change counts are measurements, not object
+or motion labels. Repeated frame bytes retain their scheduled timestamp;
+unsampled intervals remain unobserved.
+
+The evidence identity is bound separately in the existing offered-plan
+confirmation, so source changes invalidate a stale plan even when measured
+features are identical. Digests are not learned model text. The existing
+scope/authority/catalogue/revision, candidate limits, permissions, exact
+schema and executor checks still apply; a successful classifier is a plan,
+not permission to act.
+
+See `fixtures/native-producers` for a reproducible native Framefold and
+Superdocuments fixture. Superdocuments current graph geometry contains
+coarse fallback boxes, so merely populated bounding boxes and source labels
+are not sufficient for qualifying exact extracted spans.

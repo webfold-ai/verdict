@@ -176,6 +176,7 @@ pub enum Error {
     InvalidPayload,
     UnknownCandidate,
     StaleObservation,
+    UngroundedEvidence,
 }
 
 fn valid_id(id: &str) -> bool {
@@ -188,6 +189,7 @@ pub struct Offered<'a, T> {
     observation: ObservationBinding,
     candidates: &'a [Candidate<'a, T>],
     model_input: String,
+    evidence_identity: Option<crate::evidence::Identity>,
 }
 
 impl<'a, T: Choice> Offered<'a, T> {
@@ -258,7 +260,27 @@ impl<'a, T: Choice> Offered<'a, T> {
             observation,
             candidates,
             model_input: encoded,
+            evidence_identity: None,
         })
+    }
+
+    /// Evidence-specific admission: the caller chooses the required observation type.
+    pub fn new_evidence(
+        observation: ObservationBinding,
+        evidence: &crate::evidence::Evidence,
+        requirement: crate::evidence::Requirement,
+        candidates: &'a [Candidate<'a, T>],
+    ) -> Result<Self, Error> {
+        let state = evidence
+            .state_for(requirement)
+            .map_err(|_| Error::UngroundedEvidence)?;
+        let mut offered = Self::new(observation, state, candidates)?;
+        offered.evidence_identity = Some(evidence.identity());
+        Ok(offered)
+    }
+
+    pub fn evidence_identity(&self) -> Option<crate::evidence::Identity> {
+        self.evidence_identity
     }
 
     pub fn model_input(&self) -> &str {
@@ -325,6 +347,10 @@ pub struct Plan<'a, T> {
 }
 
 impl<T: Choice> Plan<'_, T> {
+    pub fn evidence_identity(&self) -> Option<crate::evidence::Identity> {
+        self.offered.evidence_identity
+    }
+
     pub fn candidate_id(&self) -> &str {
         self.candidate_id
     }
@@ -339,6 +365,7 @@ impl<T: Choice> Plan<'_, T> {
     pub fn confirm<'a>(&self, current: &'a Offered<'a, T>) -> Result<&'a Candidate<'a, T>, Error> {
         if current.observation != self.offered.observation
             || current.model_input != self.offered.model_input
+            || current.evidence_identity != self.offered.evidence_identity
         {
             return Err(Error::StaleObservation);
         }
@@ -536,5 +563,44 @@ mod tests {
         }
         .check_bytes(b"not JSON")
         .is_ok());
+    }
+
+    #[test]
+    fn evidence_bound_plan_rejects_same_measurements_from_different_source() {
+        use crate::evidence::{Evidence, Raster, Rect, Requirement};
+        let rgba = [255, 0, 0, 255];
+        let raster = Raster {
+            width: 1,
+            height: 1,
+            rgba: &rgba,
+        };
+        let roi = Rect {
+            x: 0,
+            y: 0,
+            width: 1,
+            height: 1,
+        };
+        let first = Evidence::image([1; 32], raster, roi).unwrap();
+        let second = Evidence::image([2; 32], raster, roi).unwrap();
+        let c = candidates();
+        let old = Offered::new_evidence(observation(), &first, Requirement::ImageMeasurements, &c)
+            .unwrap();
+        let current =
+            Offered::new_evidence(observation(), &second, Requirement::ImageMeasurements, &c)
+                .unwrap();
+        assert_eq!(old.model_input(), current.model_input());
+        let Decision::Act(plan) = old.bind(Verdict::Act(Action::Read)) else {
+            panic!("fixture plan")
+        };
+        assert!(plan.confirm(&old).is_ok());
+        assert_eq!(plan.evidence_identity(), Some(first.identity()));
+        assert!(matches!(
+            plan.confirm(&current),
+            Err(Error::StaleObservation)
+        ));
+        assert!(matches!(
+            Offered::new_evidence(observation(), &first, Requirement::SemanticVision, &c),
+            Err(Error::UngroundedEvidence)
+        ));
     }
 }

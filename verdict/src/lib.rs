@@ -24,6 +24,7 @@ use autofold::{ConsensusVerdict, DistillConfig, DualEngine, Witness};
 pub use verdict_derive::Choice;
 
 pub mod offered;
+pub mod evidence;
 
 /// A typed N-way choice. Implemented via `#[derive(Choice)]` — see the crate
 /// docs on `verdict_derive::Choice` for the attribute shape.
