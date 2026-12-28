@@ -97,3 +97,19 @@ The first v3 reference run used learned-model receipt identity in the
 reference path; the second and recovered replay bind the reference's own
 algorithm identity. No defaults, deployment, OCR CER or generic semantic
 accuracy claim.
+
+## Controlled semantic orientation/direction replay
+
+Experimental synthetic fixture only; no runtime default or evidence authority change. Copy semantic_orientation_replay.rs as the standalone crate's src/main.rs. Use Verdict pinned 20e4efaee935717254f256c08b13d7f04459224f and Framefold ebeb5bd7fe08d6d75cdca652b81cc9157733f465 (default features disabled); Rust 1.97, locked release build, CPU 0. Reconstructed following local environment rollback, with frozen model IDs and aggregate counts asserted before timing; not claimed byte-identical to the lost file. No held-set threshold tuning after reconstruction.
+
+The 96×96 procedural image scenes use 64×64 provided ROI, independently generated shape labels, disjoint fit/calibration/held palette, size, appearance; unknown held cross/blank/ring. Video contains three scheduled frames, four directions and stationary unknown. Inference gets pixels, ROI and schedule only. Actual Apeiron Cell separates hyperbolic feature channels, carried parabolic displacement and elliptic norm. This is not natural-image or open-vocabulary semantics. The deterministic video reference has a separate algorithm identity. Source evidence admission is included; authorized asset identity supplied before admission.
+
+| Frozen second held set | Correct | Wrong | Refused | Unknown refused | Replayed median µs |
+|---|---:|---:|---:|---:|---:|
+| Image global | 2 | 6 | 16 | 11/18 | 129.755 |
+| Image packed latent | 19 | 0 | 5 | 18/18 | 137.903 |
+| Video global | 0 | 0 | 24 | 6/6 | 413.295 |
+| Video latent | 22 | 0 | 2 | 6/6 | 423.545 |
+| Video deterministic | 24 | 0 | 0 | 6/6 | 422.311 |
+
+Nine alternating pinned-CPU repeats. Packed image readout/center parity exact over 144 fit/calibration/held cases; prototype storage 8208→2064 bytes, temporal 144→48. All five frozen model identities matched. Original repeated median timings were image global/latent 150.622/148.919 and 135.545/141.246; video global/latent/reference 458.384/440.762/468.684 and 410.620/411.193/398.539. Differences vary by run. No unconditional speed win; deterministic direction is preferable on this narrowly defined video task. SemanticVision remains refused. No deployment, model weights, paid inference or human/natural-media quality claim.
