@@ -1,5 +1,7 @@
 # `verdict`
 
+[Native owner-local advisory API and self-hosting](service/README.md) (input-dependent native inference; see qualification gates).
+
 ![verdict](assets/social-card.png)
 
 > **Preview build.** Research code, not published to crates.io (`publish = false`), no stability, compatibility or support guarantee, results not peer reviewed.
